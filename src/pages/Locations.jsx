@@ -21,7 +21,7 @@ export default function Locations() {
         crumbs={[{ label: 'Адрес центра' }]}
         eyebrow="Адрес"
         title="Адреса центров"
-        text="Приём, подбор аппаратов и сервис — в Краснодаре. Если добраться сложно, специалист приедет на дом по Краснодарскому краю и Адыгее."
+        text="Принимаем, подбираем аппараты и обслуживаем в Краснодаре. Если вам сложно добраться, наш специалист приедет к вам домой — по Краснодарскому краю и Адыгее."
       />
 
       <section className="section">
@@ -53,8 +53,8 @@ export default function Locations() {
         <div className="container">
           <div className="band">
             <div>
-              <h2>Неудобно приехать?</h2>
-              <p className="lead">Обсудим ситуацию по телефону и подскажем, что делать дальше.</p>
+              <h2>Нет возможности приехать?</h2>
+              <p className="lead">Позвоните нам: мы ответим на ваши вопросы и организуем выезд специалиста на дом.</p>
             </div>
             <button className="btn btn-primary" onClick={() => openForm('call')}>Заказать звонок <Icon name="arrow" size={18} /></button>
           </div>

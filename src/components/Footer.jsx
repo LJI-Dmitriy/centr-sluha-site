@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { NAV, CATEGORIES } from '../data/site'
+import { NAV, BRAND_LINKS } from '../data/site'
 import { useContent } from './ContentContext'
 import Icon from './Icon'
 import Mail from './Mail'
@@ -33,9 +33,8 @@ export default function Footer() {
 
         <div className="ftr__col">
           <h4>Каталог</h4>
-          {CATEGORIES.map((c) => (
-            <Link key={c.slug} to={`/catalog?cat=${c.slug}`}>{c.title}</Link>
-          ))}
+          {/* все бренды каталога, как в меню */}
+          {BRAND_LINKS.map((b) => <Link key={b.to} to={b.to}>{b.label}</Link>)}
         </div>
 
         <div className="ftr__col">

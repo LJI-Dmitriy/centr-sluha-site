@@ -1,6 +1,5 @@
 import { useParams } from 'react-router-dom'
 import { Breadcrumbs } from '../components/PageHero'
-import Icon from '../components/Icon'
 import Ph from '../components/Ph'
 import Reveal from '../components/Reveal'
 import RequestForm from '../components/RequestForm'
@@ -43,7 +42,7 @@ export default function PromoItem() {
               if (block.list) {
                 return (
                   <ul key={i} className="prose__list">
-                    {block.list.map((line, j) => <li key={j}><Icon name="check" size={16} /> <span>{line}</span></li>)}
+                    {block.list.map((line, j) => <li key={j}>{line}</li>)}
                   </ul>
                 )
               }
@@ -62,10 +61,11 @@ export default function PromoItem() {
             <p className="lead">
               Ответим на все интересующие вас вопросы и согласуем дату и время приёма.
             </p>
-            <ul className="form-split__list">
-              <li><Icon name="check" size={16} /> Тест слуха и подбор — бесплатно</li>
-              <li><Icon name="check" size={16} /> Выезд специалиста на дом по Краснодарскому краю и Адыгее</li>
-              <li><Icon name="check" size={16} /> Оплата электронным сертификатом СФР</li>
+            {/* в разделе акций — точки вместо галочек, как просил центр */}
+            <ul className="form-split__list form-split__list--dots">
+              <li>Тест слуха и подбор — бесплатно</li>
+              <li>Выезд специалиста на дом по Краснодарскому краю и Адыгее</li>
+              <li>Оплата электронным сертификатом СФР</li>
             </ul>
           </Reveal>
           <Reveal className="form-card" delay={100}>

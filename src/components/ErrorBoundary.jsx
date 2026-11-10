@@ -1,4 +1,5 @@
 import { Component } from 'react'
+import { SITE } from '../data/site'
 
 /* Если что-то сломалось в разметке, человек видит понятное сообщение и телефон,
    а не белый экран. */
@@ -21,7 +22,8 @@ export default class ErrorBoundary extends Component {
           </p>
           <div style={{ display: 'flex', gap: 14, justifyContent: 'center', flexWrap: 'wrap' }}>
             <button className="btn btn-primary" onClick={() => window.location.reload()}>Обновить</button>
-            <a className="btn btn-ghost" href="tel:+79318595324">+7 (931) 859-53-24</a>
+            {/* номер из данных сайта: при смене телефона здесь ничего не забыть */}
+            <a className="btn btn-ghost" href={SITE.phoneHref}>{SITE.phone}</a>
           </div>
         </div>
       </section>

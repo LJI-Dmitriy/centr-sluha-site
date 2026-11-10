@@ -230,7 +230,7 @@ export async function loadContent() {
           vk: svyaz.vk
             ? (String(svyaz.vk).startsWith('http') ? svyaz.vk : `https://vk.com/${encodeURIComponent(String(svyaz.vk).replace(/^@/, '').trim())}`)
             : null,
-          // номер в любом виде: 8 (931)… и +7 931… дают одну ссылку wa.me/7931…
+          // номер в любом виде: 8 (938)… и +7 938… дают одну ссылку wa.me/7938…
           whatsapp: svyaz.whatsapp
             ? `https://wa.me/${String(svyaz.whatsapp).replace(/\D/g, '').replace(/^8(\d{10})$/, '7$1')}`
             : null,

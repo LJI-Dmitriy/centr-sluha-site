@@ -30,12 +30,12 @@ export default function Contacts() {
 
   return (
     <>
-      <Seo title={"Контакты и запись"} description={"Телефон, почта, адрес и часы приёма. Запись на приём, вопрос сурдологу, обратный звонок."} path={"/contacts"} />
+      <Seo title={"Контакты и запись"} description={"Телефон, почта, адрес и часы приёма. Запись на приём, вопрос специалисту, обратный звонок."} path={"/contacts"} />
       <PageHero
         crumbs={[{ label: 'Контакты' }]}
         eyebrow="Связаться"
         title="Контакты и запись"
-        text="Позвоните или оставьте заявку — перезвоним, подберём время и подскажем, как доехать."
+        text="Позвоните или оставьте заявку — подберём удобное время и подскажем, как доехать."
       />
 
       {/* Контакты */}
@@ -43,8 +43,11 @@ export default function Contacts() {
         <div className="container grid grid-3">
           {LINES.map((l, i) => (
             <Reveal className="cline" key={i} delay={i * 60}>
-              <span className="cline__ic"><Icon name={l.icon} size={20} /></span>
-              <small>{l.label}</small>
+              {/* подпись — на одном уровне со значком, сам контакт — под ними */}
+              <span className="cline__head">
+                <span className="cline__ic"><Icon name={l.icon} size={24} /></span>
+                <span className="cline__label">{l.label}</span>
+              </span>
               {l.mail ? <Mail address={l.value} /> : l.href ? <a href={l.href}>{l.value}</a> : <span>{l.value}</span>}
             </Reveal>
           ))}
@@ -57,7 +60,7 @@ export default function Contacts() {
           <div>
             <span className="eyebrow">Связь</span>
             <h2>Напишите, если звонить неудобно</h2>
-            <p className="lead">Отвечаем в рабочее время. Можно прислать аудиограмму или фотографию аппарата — подскажем, что с ним.</p>
+            <p className="lead">Мы отвечаем в рабочее время. Вы можете направить нам аудиограмму или фотографию слухового аппарата — мы подберём привычную для вас или иную модель.</p>
           </div>
           <Messengers links={LINKS} mail={SITE.email} size="big" />
         </div>

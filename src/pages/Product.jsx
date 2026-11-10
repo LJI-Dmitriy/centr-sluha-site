@@ -11,7 +11,7 @@ import { useRequestForm } from '../components/RequestModal'
 import { useCart } from '../components/CartContext'
 import NotFound from './NotFound'
 import { CATEGORIES } from '../data/site'
-import { DESCRIPTIONS } from '../data/descriptions'
+import { withDetails } from '../data/details'
 import { useContent } from '../components/ContentContext'
 import { priceText } from '../lib/price'
 import './Pages.css'
@@ -27,8 +27,9 @@ const NO_DATA = 'нет данных'
 /* Ссылки ведут в каталог с уже выставленным фильтром: с карточки можно
    уйти к другим аппаратам той же марки или того же типа корпуса. */
 const FORM_LINKS = {
-  'Заушный': '/catalog?form=BTE',
-  'С ресивером в ухе': '/catalog?form=RIE',
+  'Заушный': `/catalog?form=${encodeURIComponent('заушн')}`,
+  'Внутриушной': `/catalog?form=${encodeURIComponent('внутри')}`,
+  'Внутриканальный': `/catalog?form=${encodeURIComponent('внутриканальн')}`,
 }
 
 /* Характеристики приходят строками (из панели их вводят свободным списком),
@@ -67,12 +68,12 @@ export default function Product() {
   const openForm = useRequestForm()
   const cart = useCart()
 
-  const item = CATALOG.find((i) => i.slug === slug)
-  if (!item) return <NotFound />
+  const found = CATALOG.find((i) => i.slug === slug)
+  if (!found) return <NotFound />
+  // описание, характеристики и функции встроенного каталога лежат в отдельном файле
+  const item = withDetails(found)
 
   const cat = CATEGORIES.find((c) => c.slug === item.category)
-  // описание приходит из панели; у встроенного каталога оно лежит в отдельном файле
-  const desc = item.desc?.length ? item.desc : DESCRIPTIONS[item.slug] || []
   const missing = item.stock === 'net'
   const related = CATALOG.filter((i) => i.slug !== item.slug).slice(0, 4)
   // условия приёма относятся к аппаратам — у них заполнены поля аппарата
@@ -181,7 +182,7 @@ export default function Product() {
           <div className="tabs__panel" role="tabpanel" id="ppanel" aria-labelledby={`ptab-${tab}`}>
             {tab === 'desc' && (
               <div className="prose">
-                {desc.map((p, i) => <p key={i}>{p}</p>)}
+                {item.desc.map((p, i) => <p key={i}>{p}</p>)}
                 <Ph ratio="21 / 9" className="prose__ph" src={item.img} alt={item.title} />
                 <span className="prose__cap">Фото аппарата в комплекте поставки</span>
               </div>

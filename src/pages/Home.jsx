@@ -132,8 +132,8 @@ export default function Home() {
             <span className="eyebrow">Запись</span>
             <h2 style={{ margin: '14px 0 16px' }}>Записаться на приём</h2>
             <p className="lead">
-              Оставьте заявку — перезвоним в рабочее время, ответим на вопросы и согласуем день.
-              Или позвоните сами: {SITE.phone}.
+              Оставьте заявку — мы перезвоним в рабочее время, ответим на ваши вопросы и согласуем
+              удобный день. Вы также можете связаться с нами самостоятельно по телефону: {SITE.phone}.
             </p>
             <ul className="form-split__list">
               <li><Icon name="check" size={16} /> Тест слуха и подбор — бесплатно</li>
@@ -177,7 +177,7 @@ export default function Home() {
 
               <div className="acard">
                 <h3>Написать</h3>
-                <p className="acard__note">Если звонить неудобно — ответим в мессенджере в рабочее время.</p>
+                <p className="acard__note">Если вам неудобно звонить — напишите нам в мессенджере, ответим в рабочее время.</p>
                 <Messengers links={LINKS} kinds={['max', 'telegram']} />
               </div>
             </Reveal>

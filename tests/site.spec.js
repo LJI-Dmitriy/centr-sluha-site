@@ -1,6 +1,7 @@
 import { test, expect } from '@playwright/test'
 import { readdirSync, statSync } from 'node:fs'
-import { BRANDS, CATALOG, CATEGORIES, FILTERS, NEWS, PROMOS, SITE, SLIDES } from '../src/data/site.js'
+import { BRANDS, BRAND_LINKS, CATALOG as BASE_CATALOG, CATALOG_MENU, CATEGORIES, FILTERS, NEWS, PROMOS, SITE, SLIDES } from '../src/data/site.js'
+import { withDetails } from '../src/data/details.js'
 import { priceValue } from '../src/lib/price.js'
 
 /* Проверки основных сценариев. Запуск: npm test
@@ -8,11 +9,15 @@ import { priceValue } from '../src/lib/price.js'
    Количество слайдов, акций и товаров берём из данных: центр их меняет,
    и проверка не должна ломаться от каждой новой акции. */
 
-// модель, по которой проверяем карточку товара: первая в каталоге (центр ставит туда главную)
+// каталог вместе с характеристиками — так его видят фильтры и поиск на сайте
+const CATALOG = BASE_CATALOG.map(withDetails)
+// модель, по которой проверяем карточку товара: первая в каталоге
 const MODEL = CATALOG[0]
-// цены центр назначит позже — пока их нет, подбор по цене на сайте спрятан
+// пока ни у одной модели нет цены, подбор по цене на сайте спрятан
 const HAS_PRICES = CATALOG.some((i) => priceValue(i.price) > 0)
 const hay = (i) => [i.title, i.short, ...Object.values(i.attrs || {}), ...(i.points || []), ...(i.specs || []).map((s) => `${s.k} — ${s.v}`)].join(' ').toLowerCase()
+// фильтры бренда, корпуса и особенностей отбирают только слуховые аппараты (у них есть поля аппарата)
+const matching = (value) => CATALOG.filter((i) => i.attrs && hay(i).includes(value.toLowerCase()))
 
 test.describe('Главная', () => {
   test('открывается сверху и показывает первый экран', async ({ page }) => {
@@ -96,7 +101,7 @@ test.describe('Каталог', () => {
     await expect(page.locator('.pcard').first()).toBeVisible()
   })
 
-  test('подбор по производителю сужает выдачу', async ({ page }) => {
+  test('подбор по разделу сужает выдачу', async ({ page }) => {
     const cat = CATEGORIES[CATEGORIES.length - 1]
     await page.goto('/catalog')
     await page.locator('.filters__list label', { hasText: cat.title }).click()
@@ -104,17 +109,33 @@ test.describe('Каталог', () => {
     await expect(page.locator('.catalog__bar strong')).toHaveText(String(CATALOG.filter((i) => i.category === cat.slug).length))
   })
 
-  test('тип корпуса и особенности отбирают модели по характеристикам', async ({ page }) => {
+  test('бренд, тип корпуса и особенности отбирают модели по характеристикам', async ({ page }) => {
     for (const f of FILTERS) {
       const o = f.options[0]
       await page.goto('/catalog')
       await page.locator('.filters__group', { hasText: f.title }).locator('label', { hasText: o.label }).click()
       await expect(page).toHaveURL(new RegExp(`${f.param}=`))
       await expect(page.locator('h1')).toHaveText(o.label)
-      const expected = CATALOG.filter((i) => hay(i).includes(o.value.toLowerCase())).length
+      const expected = matching(o.value).length
       expect(expected, o.label).toBeGreaterThan(0)
       await expect(page.locator('.catalog__bar strong')).toHaveText(String(expected))
     }
+  })
+
+  test('меню каталога — как согласовано с центром, в подвале все бренды', async ({ page }) => {
+    await page.goto('/')
+    await page.locator('.nav__item--drop > .nav__link').hover()
+    await expect(page.locator('.megamenu__col h4')).toHaveText(CATALOG_MENU.map((c) => c.title))
+    await expect(page.locator('.megamenu__col').first().locator('a')).toHaveText(BRANDS)
+    // каждый пункт меню находит хотя бы один аппарат: пустых разделов в меню нет
+    for (const col of CATALOG_MENU.filter((c) => !c.needsPrice)) {
+      for (const link of col.items) {
+        const value = decodeURIComponent(link.to.split('=')[1])
+        expect(matching(value).length, `${col.title} / ${link.label}`).toBeGreaterThan(0)
+      }
+    }
+    const footerCatalog = page.locator('.ftr__col').filter({ has: page.locator('h4', { hasText: /^Каталог$/ }) })
+    await expect(footerCatalog.locator('a')).toHaveText(BRAND_LINKS.map((b) => b.label))
   })
 
   test('список к примерке пополняется', async ({ page }) => {
@@ -127,6 +148,8 @@ test.describe('Каталог', () => {
 
   test('счётчики разделов совпадают с товарами в каталоге', async ({ page }) => {
     await page.goto('/catalog')
+    // страница каталога подгружается отдельным куском — дожидаемся списка разделов
+    await expect(page.locator('.filters__group').first().locator('label')).toHaveCount(CATEGORIES.length)
     const rows = await page.locator('.filters__group').first().locator('label').evaluateAll((labels) =>
       labels.map((l) => [l.querySelector('span')?.textContent.trim(), Number(l.querySelector('small')?.textContent)]))
     expect(rows.length).toBe(CATEGORIES.length)
@@ -140,7 +163,7 @@ test.describe('Каталог', () => {
 test.describe('Карточка товара', () => {
   test('у аппарата есть условия приёма, а пустых строк «нет данных» нет', async ({ page }) => {
     // берём модель, у которой производитель сообщает не все пять полей
-    const partial = CATALOG.find((i) => Object.keys(i.attrs).length < 5)
+    const partial = CATALOG.find((i) => i.attrs && Object.keys(i.attrs).length < 5)
     await page.goto(`/catalog/${partial.slug}`)
     await expect(page.locator('.prod__meta')).toContainText('Выезд на дом')
     await expect(page.locator('.prod__points')).not.toContainText('нет данных')
@@ -263,6 +286,10 @@ test.describe('Акции', () => {
     await expect(page.locator('.prose')).toContainText('ИПРА')
     await expect(page.locator('.prose__list li').first()).toBeVisible()
     await expect(page.locator('.form-card .rform')).toBeVisible()
+    // в разделе акций пункты отмечены точками, галочек нет — так просил центр
+    await expect(page.locator('.prose__list svg, .form-split__list svg')).toHaveCount(0)
+    await page.goto('/promo')
+    await expect(page.locator('.form-split__list svg')).toHaveCount(0)
   })
 
   test('у выезда на дом есть сноска с условиями', async ({ page }) => {
@@ -377,8 +404,10 @@ test.describe('Карта и адреса', () => {
     await expect(page.locator('.ymap__hit')).toHaveAttribute('href', /yandex\.ru\/maps/)
   })
 
-  test('на контактах — адрес, почта и график центра', async ({ page }) => {
+  test('на контактах — телефон, адрес, почта и график центра', async ({ page }) => {
     await page.goto('/contacts')
+    await expect(page.locator('.cline').first()).toContainText(SITE.phone)
+    await expect(page.locator('.cline a').first()).toHaveAttribute('href', SITE.phoneHref)
     await expect(page.locator('#main')).toContainText(SITE.address)
     await expect(page.locator('#main')).toContainText(SITE.email)
     await expect(page.locator('.sched')).toContainText('10:00 – 16:00')
@@ -420,9 +449,10 @@ test.describe('Страницы и мета', () => {
 
   test('адрес страницы в превью — этого сайта, а не прежнего', async ({ page }) => {
     await page.goto(`/catalog/${MODEL.slug}`)
-    const url = await page.locator('meta[property="og:url"]').getAttribute('content')
-    expect(url).toContain(`/catalog/${MODEL.slug}`)
-    expect(url).not.toContain('froghoppingamongtulips')
+    // превью отдаёт адрес без «/» через главную, и адрес страницы ставит уже приложение — ждём его
+    const og = page.locator('meta[property="og:url"]')
+    await expect(og).toHaveAttribute('content', new RegExp(`/catalog/${MODEL.slug}$`))
+    expect(await og.getAttribute('content')).not.toContain('froghoppingamongtulips')
   })
 
   test('несуществующий адрес показывает 404', async ({ page }) => {

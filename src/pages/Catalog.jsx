@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import PageHero from '../components/PageHero'
 import Icon from '../components/Icon'
@@ -6,6 +6,7 @@ import Reveal from '../components/Reveal'
 import ProductCard from '../components/ProductCard'
 import { useRequestForm } from '../components/RequestModal'
 import { CATEGORIES, FILTERS } from '../data/site'
+import { withDetails } from '../data/details'
 import { useContent } from '../components/ContentContext'
 import { matchesSearch, specText } from '../lib/search'
 import { priceValue } from '../lib/price'
@@ -27,9 +28,12 @@ const byPrice = (dir) => (list) => [...list].sort((a, b) => {
   return dir * (x - y)
 })
 
-/* «Особенности» и «Тип корпуса» ищем по характеристикам и описанию позиции */
+/* Бренд, тип корпуса и особенности ищем по характеристикам и описанию позиции —
+   только у слуховых аппаратов (у них заполнены поля аппарата): иначе усилитель
+   для телевизора попал бы в «Перезаряжаемые», а беруши — в «Детские» */
 const matchesFeature = (i, q) => {
-  const hay = [i.title, i.short, ...Object.values(i.attrs || {}), ...(i.points || []), ...(i.specs || []).map(specText)].join(' ').toLowerCase()
+  if (!i.attrs) return false
+  const hay = [i.title, i.short, ...Object.values(i.attrs), ...(i.points || []), ...(i.specs || []).map(specText)].join(' ').toLowerCase()
   return hay.includes(q.toLowerCase())
 }
 
@@ -51,7 +55,9 @@ const SORT_MODES = {
 const asNumber = (value) => Number(String(value).replace(/[^\d]/g, '')) || null
 
 export default function Catalog() {
-  const { CATALOG } = useContent()
+  const content = useContent()
+  // поиск и фильтры смотрят и в характеристики — они лежат отдельно от каталога
+  const CATALOG = useMemo(() => content.CATALOG.map(withDetails), [content.CATALOG])
   const [params, setParams] = useSearchParams()
   const cat = params.get('cat')
   const brand = params.get('brand')
@@ -87,7 +93,7 @@ export default function Catalog() {
   const items = SORT_MODES[sort].apply(found)
 
   const active = CATEGORIES.find((c) => c.slug === cat)
-  const extra = brand
+  const extra = (brand && filterLabel('brand', brand))
     || (form && filterLabel('form', form))
     || (feature && filterLabel('feature', feature))
     || (price && PRICE_TIERS[price] ? PRICE_TIERS[price].label : null)
@@ -121,7 +127,7 @@ export default function Catalog() {
 
   return (
     <>
-      <Seo title={"Слуховые аппараты"} description={"Слуховые аппараты ReSound и Исток-Аудио: заушные, с ресивером в ухе и внутриушные. Подбор сурдолога после теста слуха."} path={"/catalog"} />
+      <Seo title={"Слуховые аппараты"} description={"Заушные, внутриушные и внутриканальные слуховые аппараты ReSound, Phonak, Oticon, Исток-Аудио, Signia и Widex. Подбор после теста слуха."} path={"/catalog"} />
       <PageHero
         crumbs={[{ label: active ? active.title : extra || 'Каталог' }]}
         eyebrow="Каталог"
@@ -139,7 +145,7 @@ export default function Catalog() {
             <div className="filters__body">
 
             <div className="filters__group">
-              <h4>Производитель</h4>
+              <h4>Раздел</h4>
               <ul className="filters__list">
                 {CATEGORIES.map((c) => (
                   <li key={c.slug}>
