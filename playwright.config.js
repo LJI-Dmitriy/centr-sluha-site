@@ -19,6 +19,6 @@ export default defineConfig({
     env: { VITE_PANEL_URL: '' },
     url: 'http://localhost:4173',
     reuseExistingServer: !process.env.CI,
-    timeout: 120000,
+    timeout: 240000,
   },
 })

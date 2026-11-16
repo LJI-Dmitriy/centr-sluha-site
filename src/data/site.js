@@ -290,6 +290,37 @@ export const CERT_LINK = { label: 'Покупка по электронному 
 /* Описание, характеристики и функции каждой позиции — в details.js */
 const item = (o) => ({ unit: 'шт', ...o })
 
+/* Семейства «Исток-Аудио»: Прима, Сопрано, Руна Pro, Руна L, Руна */
+const istokItem = ({ slug, title, p, ch, tag, onHome, short, points }) => {
+  const cat = slug.includes('prima') ? 'prima' : slug.includes('soprano') ? 'soprano' : slug.includes('runa-l') ? 'runa-l' : slug.includes('runa-pro') ? 'runa-pro' : 'runa'
+  const isRechargeable = slug.includes('soprano') || slug.includes('-rw')
+  const hasBluetooth = cat === 'prima' || cat === 'runa-pro'
+  const pList = points || [
+    isRechargeable ? 'Литий-ионный аккумулятор' : hasBluetooth ? 'Связь со смартфоном' : 'Адаптивное шумоподавление',
+    p.includes('Сверхмощный') ? 'Для тяжёлой и глубокой потери' : p.includes('Мощный') ? 'Для умеренно тяжёлой потери' : 'Для лёгкой и умеренной потери',
+    ch ? `${ch} каналов обработки` : 'Цифровая обработка',
+  ]
+  const sText = short || (
+    cat === 'prima' ? `${p.replace(/ \([^)]+\)/, '')} 12-канальный аппарат нового поколения с беспроводным управлением.` :
+    cat === 'soprano' ? `Перезаряжаемый ${p.toLowerCase().replace(/ \([^)]+\)/, '')} аппарат на ${ch} каналов с литий-ионным аккумулятором.` :
+    cat === 'runa-pro' ? `Продвинутый ${ch}-канальный аппарат (${p.toLowerCase()}) с анализом звуковой обстановки.` :
+    cat === 'runa-l' ? `Надёжный ${ch}-канальный заушный аппарат (${p.toLowerCase()}) с подавлением свиста.` :
+    `Многоканальный цифровой аппарат (${p.toLowerCase()}) на ${ch} каналов настройки.`
+  )
+  return item({
+    slug,
+    img: `/img/models/istok-${cat}.webp`,
+    category: 'bte',
+    title,
+    tag: tag || null,
+    onHome: Boolean(onHome),
+    short: sText,
+    price: '',
+    old: null,
+    points: pList,
+    attrs: { brand: 'Исток-Аудио', form: 'Заушный', power: p, signal: 'Цифровой', channels: String(ch) },
+  })
+}
 export const CATALOG = [
   item({
     slug: 'signia-motion-2px',
@@ -437,19 +468,6 @@ export const CATALOG = [
     attrs: { brand: 'ReSound', form: 'Заушные, с ресивером в ухе, внутриушные', power: 'Ресиверы LP, MP, HP и UP, есть сверхмощные заушные', signal: 'Цифровой' },
   }),
   item({
-    slug: 'istok-prima',
-    img: '/img/models/istok-prima.webp',
-    category: 'bte',
-    title: 'Исток-Аудио Прима',
-    tag: 'Новое поколение',
-    onHome: true,
-    short: 'Новое поколение: звонки и музыка со смартфона прямо в аппарат, есть версия с аккумулятором.',
-    price: '',
-    old: null,
-    points: ['Звонки и музыка со смартфона', 'На батарейках или с аккумулятором', 'Приложение «Тоня» для управления'],
-    attrs: { brand: 'Исток-Аудио', form: 'Заушный', signal: 'Цифровой' },
-  }),
-  item({
     slug: 'resound-omnia',
     img: '/img/models/resound-omnia.webp',
     category: 'bte',
@@ -461,19 +479,6 @@ export const CATALOG = [
     old: null,
     points: ['Речь собеседника слышна в шуме', 'Звонки и музыка с iPhone и Android', 'Есть перезаряжаемые модели'],
     attrs: { brand: 'ReSound', form: 'С ресивером в ухе, заушные, внутриушные', signal: 'Цифровой' },
-  }),
-  item({
-    slug: 'istok-runa-pro',
-    img: '/img/models/istok-runa-pro.webp',
-    category: 'bte',
-    title: 'Исток-Аудио Руна Pro',
-    tag: null,
-    onHome: true,
-    short: 'Сам подстраивается под обстановку: до 6 программ и автоматическое переключение.',
-    price: '',
-    old: null,
-    points: ['Автоматический выбор программы', 'До 6 программ прослушивания', 'От лёгкой до глубокой потери слуха'],
-    attrs: { brand: 'Исток-Аудио', form: 'Заушный', power: 'Слабый, средний, мощный и сверхмощный', signal: 'Цифровой' },
   }),
   item({
     slug: 'resound-one',
@@ -488,18 +493,6 @@ export const CATALOG = [
     attrs: { brand: 'ReSound', form: 'Заушный, с ресивером в ухе', power: 'Ресиверы LP, MP, HP, UP и M&RIE', signal: 'Цифровой', channels: 'от 12 до 17' },
   }),
   item({
-    slug: 'istok-soprano',
-    img: '/img/models/istok-soprano.webp',
-    category: 'bte',
-    title: 'Исток-Аудио Сопрано',
-    tag: null,
-    short: 'Перезаряжаемый мощный аппарат при тяжёлой и глубокой потере слуха.',
-    price: '',
-    old: null,
-    points: ['Для тяжёлой и глубокой потери слуха', 'Аккумулятор — от 30 часов работы', '12 или 24 канала обработки'],
-    attrs: { brand: 'Исток-Аудио', form: 'Заушный', power: 'Мощный (P) и сверхмощный (SP)', signal: 'Цифровой', channels: '12 или 24' },
-  }),
-  item({
     slug: 'resound-enzo-q',
     img: '/img/models/resound-enzo-q.webp',
     category: 'bte',
@@ -511,30 +504,52 @@ export const CATALOG = [
     points: ['Для тяжёлой и глубокой потери слуха', 'Звонки и музыка с iPhone и Android', 'Защита от пыли и влаги IP68'],
     attrs: { brand: 'ReSound', form: 'Заушный', power: 'Сверхмощный', signal: 'Цифровой' },
   }),
-  item({
-    slug: 'istok-runa-l',
-    img: '/img/models/istok-runa-l.webp',
-    category: 'bte',
-    title: 'Исток-Аудио Руна L',
-    tag: null,
-    short: 'Доступная модель: шумоподавление, подавление свиста и до 4 программ.',
-    price: '',
-    old: null,
-    points: ['Бюджетный ценовой сегмент', 'От лёгкой до глубокой потери слуха', 'До 4 программ прослушивания'],
-    attrs: { brand: 'Исток-Аудио', form: 'Заушный', power: 'Слабый, средний, мощный и сверхмощный', signal: 'Цифровой' },
-  }),
-  item({
-    slug: 'istok-runa',
-    img: '/img/models/istok-runa.webp',
-    category: 'bte',
-    title: 'Исток-Аудио Руна',
-    tag: null,
-    short: 'Многоканальный аппарат с анализом обстановки: три класса и четыре мощности.',
-    price: '',
-    old: null,
-    points: ['Базовый, продвинутый и премиальный класс', 'От лёгкой до глубокой потери слуха', 'Автоматический анализ обстановки'],
-    attrs: { brand: 'Исток-Аудио', form: 'Заушный', power: 'S, M, P и SP — от слабого до сверхмощного', signal: 'Цифровой' },
-  }),
+  istokItem({ slug: 'istok-prima-bte-12p', title: 'Исток-Аудио Прима BTE 12P', p: 'Мощный (P)', ch: 12, tag: 'Новое поколение', onHome: true }),
+  istokItem({ slug: 'istok-prima-bte-12m', title: 'Исток-Аудио Прима BTE 12M', p: 'Средняя мощность (M)', ch: 12 }),
+  istokItem({ slug: 'istok-prima-bte-12s', title: 'Исток-Аудио Прима BTE 12S', p: 'Средняя мощность (S)', ch: 12 }),
+  istokItem({ slug: 'istok-prima-12p-rw', title: 'Исток-Аудио Прима 12P RW', p: 'Мощный (P)', ch: 12 }),
+  istokItem({ slug: 'istok-prima-12m-rw', title: 'Исток-Аудио Прима 12M RW', p: 'Средняя мощность (M)', ch: 12 }),
+  istokItem({ slug: 'istok-prima-12s-rw', title: 'Исток-Аудио Прима 12S RW', p: 'Средняя мощность (S)', ch: 12 }),
+  istokItem({ slug: 'istok-soprano-12p-pr', title: 'Исток-Аудио Сопрано 12P PR', p: 'Мощный (P)', ch: 12, tag: 'Аккумулятор' }),
+  istokItem({ slug: 'istok-soprano-12sp-pr', title: 'Исток-Аудио Сопрано 12SP PR', p: 'Сверхмощный (SP)', ch: 12 }),
+  istokItem({ slug: 'istok-soprano-24p-pr', title: 'Исток-Аудио Сопрано 24P PR', p: 'Мощный (P)', ch: 24 }),
+  istokItem({ slug: 'istok-soprano-24sp-pr', title: 'Исток-Аудио Сопрано 24SP PR', p: 'Сверхмощный (SP)', ch: 24 }),
+  istokItem({ slug: 'istok-runa-l-4p', title: 'Исток-Аудио Руна L 4P', p: 'Мощный (P)', ch: 4 }),
+  istokItem({ slug: 'istok-runa-l-4m', title: 'Исток-Аудио Руна L 4M', p: 'Средняя мощность (M)', ch: 4 }),
+  istokItem({ slug: 'istok-runa-l-4s', title: 'Исток-Аудио Руна L 4S', p: 'Средняя мощность (S)', ch: 4 }),
+  istokItem({ slug: 'istok-runa-l-4sp', title: 'Исток-Аудио Руна L 4SP', p: 'Сверхмощный (SP)', ch: 4 }),
+  istokItem({ slug: 'istok-runa-l-6p', title: 'Исток-Аудио Руна L 6P', p: 'Мощный (P)', ch: 6 }),
+  istokItem({ slug: 'istok-runa-l-6m', title: 'Исток-Аудио Руна L 6M', p: 'Средняя мощность (M)', ch: 6 }),
+  istokItem({ slug: 'istok-runa-l-6s', title: 'Исток-Аудио Руна L 6S', p: 'Средняя мощность (S)', ch: 6 }),
+  istokItem({ slug: 'istok-runa-l-6sp', title: 'Исток-Аудио Руна L 6SP', p: 'Сверхмощный (SP)', ch: 6 }),
+  istokItem({ slug: 'istok-runa-l-8p', title: 'Исток-Аудио Руна L 8P', p: 'Мощный (P)', ch: 8 }),
+  istokItem({ slug: 'istok-runa-l-8m', title: 'Исток-Аудио Руна L 8M', p: 'Средняя мощность (M)', ch: 8 }),
+  istokItem({ slug: 'istok-runa-l-8s', title: 'Исток-Аудио Руна L 8S', p: 'Средняя мощность (S)', ch: 8 }),
+  istokItem({ slug: 'istok-runa-l-8sp', title: 'Исток-Аудио Руна L 8SP', p: 'Сверхмощный (SP)', ch: 8 }),
+  istokItem({ slug: 'istok-runa-pro-12p', title: 'Исток-Аудио Руна Pro 12P', p: 'Мощный (P)', ch: 12, tag: 'Рекомендуем', onHome: true }),
+  istokItem({ slug: 'istok-runa-pro-12m', title: 'Исток-Аудио Руна Pro 12M', p: 'Средняя мощность (M)', ch: 12 }),
+  istokItem({ slug: 'istok-runa-pro-12s', title: 'Исток-Аудио Руна Pro 12S', p: 'Средняя мощность (S)', ch: 12 }),
+  istokItem({ slug: 'istok-runa-pro-12sp', title: 'Исток-Аудио Руна Pro 12SP', p: 'Сверхмощный (SP)', ch: 12 }),
+  istokItem({ slug: 'istok-runa-pro-20p', title: 'Исток-Аудио Руна Pro 20P', p: 'Мощный (P)', ch: 20 }),
+  istokItem({ slug: 'istok-runa-pro-20m', title: 'Исток-Аудио Руна Pro 20M', p: 'Средняя мощность (M)', ch: 20 }),
+  istokItem({ slug: 'istok-runa-pro-20s', title: 'Исток-Аудио Руна Pro 20S', p: 'Средняя мощность (S)', ch: 20 }),
+  istokItem({ slug: 'istok-runa-pro-20sp', title: 'Исток-Аудио Руна Pro 20SP', p: 'Сверхмощный (SP)', ch: 20 }),
+  istokItem({ slug: 'istok-runa-pro-24p', title: 'Исток-Аудио Руна Pro 24P', p: 'Мощный (P)', ch: 24 }),
+  istokItem({ slug: 'istok-runa-pro-24m', title: 'Исток-Аудио Руна Pro 24M', p: 'Средняя мощность (M)', ch: 24 }),
+  istokItem({ slug: 'istok-runa-pro-24s', title: 'Исток-Аудио Руна Pro 24S', p: 'Средняя мощность (S)', ch: 24 }),
+  istokItem({ slug: 'istok-runa-pro-24sp', title: 'Исток-Аудио Руна Pro 24SP', p: 'Сверхмощный (SP)', ch: 24 }),
+  istokItem({ slug: 'istok-runa-12-is', title: 'Исток-Аудио Руна 12 IS', p: 'Средняя мощность (IS)', ch: 12 }),
+  istokItem({ slug: 'istok-runa-12-im', title: 'Исток-Аудио Руна 12 IM', p: 'Средняя мощность (IM)', ch: 12 }),
+  istokItem({ slug: 'istok-runa-12-ip', title: 'Исток-Аудио Руна 12 IP', p: 'Мощный (IP)', ch: 12 }),
+  istokItem({ slug: 'istok-runa-12-isp', title: 'Исток-Аудио Руна 12 ISP', p: 'Сверхмощный (ISP)', ch: 12 }),
+  istokItem({ slug: 'istok-runa-20-is', title: 'Исток-Аудио Руна 20 IS', p: 'Средняя мощность (IS)', ch: 20 }),
+  istokItem({ slug: 'istok-runa-20-im', title: 'Исток-Аудио Руна 20 IM', p: 'Средняя мощность (IM)', ch: 20 }),
+  istokItem({ slug: 'istok-runa-20-ip', title: 'Исток-Аудио Руна 20 IP', p: 'Мощный (IP)', ch: 20 }),
+  istokItem({ slug: 'istok-runa-20-isp', title: 'Исток-Аудио Руна 20 ISP', p: 'Сверхмощный (ISP)', ch: 20 }),
+  istokItem({ slug: 'istok-runa-24-is', title: 'Исток-Аудио Руна 24 IS', p: 'Средняя мощность (IS)', ch: 24 }),
+  istokItem({ slug: 'istok-runa-24-im', title: 'Исток-Аудио Руна 24 IM', p: 'Средняя мощность (IM)', ch: 24 }),
+  istokItem({ slug: 'istok-runa-24-ip', title: 'Исток-Аудио Руна 24 IP', p: 'Мощный (IP)', ch: 24 }),
+  istokItem({ slug: 'istok-runa-24-isp', title: 'Исток-Аудио Руна 24 ISP', p: 'Сверхмощный (ISP)', ch: 24 }),
   item({
     slug: 'resound-linx-quattro',
     img: '/img/models/resound-linx-quattro.webp',

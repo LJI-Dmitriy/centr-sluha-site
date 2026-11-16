@@ -96,7 +96,7 @@ test.describe('Каталог', () => {
 
   test('страницы переключаются', async ({ page }) => {
     await page.goto('/catalog')
-    await page.locator('.pager__btn', { hasText: '2' }).click()
+    await page.locator('.pager__btn', { hasText: /^2$/ }).click()
     await expect(page).toHaveURL(/page=2/)
     await expect(page.locator('.pcard').first()).toBeVisible()
   })
