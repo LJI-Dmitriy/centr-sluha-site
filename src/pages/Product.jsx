@@ -209,7 +209,7 @@ export default function Product() {
           <Reveal>
             <span className="eyebrow">Примерка</span>
             <h2 style={{ margin: '14px 0 16px' }}>Послушайте аппарат вживую</h2>
-            <p className="lead">Настроим модель под вашу аудиограмму прямо на приёме, чтобы вы сравнили звук до покупки.</p>
+            <p className="lead">Настроим модель под ваш тест-слуха прямо на приёме, чтобы вы сравнили звук до покупки.</p>
             <ul className="form-split__list">
               <li><Icon name="check" size={16} /> Примерка и настройка — бесплатно</li>
               <li><Icon name="check" size={16} /> Сравним с 1–2 другими моделями</li>

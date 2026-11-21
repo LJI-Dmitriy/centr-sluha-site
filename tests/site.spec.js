@@ -88,10 +88,10 @@ test.describe('Главная', () => {
 })
 
 test.describe('Каталог', () => {
-  test('показывает шесть позиций с фотографиями', async ({ page }) => {
+  test('показывает двенадцать позиций с фотографиями', async ({ page }) => {
     await page.goto('/catalog')
-    await expect(page.locator('.pcard')).toHaveCount(6)
-    await expect(page.locator('.pcard .ph img')).toHaveCount(6)
+    await expect(page.locator('.pcard')).toHaveCount(12)
+    await expect(page.locator('.pcard .ph img')).toHaveCount(12)
   })
 
   test('страницы переключаются', async ({ page }) => {
@@ -174,8 +174,8 @@ test.describe('Карточка товара', () => {
     const ordered = CATALOG.find((i) => i.stock === 'pod_zakaz')
     await page.goto(`/catalog/${ordered.slug}`)
     await expect(page.locator('.prod__sku')).toContainText('под заказ')
-    // на карточке в каталоге — та же метка; по 6 моделей на странице
-    const pageNo = Math.floor(CATALOG.indexOf(ordered) / 6) + 1
+    // на карточке в каталоге — та же метка; по 12 моделей на странице
+    const pageNo = Math.floor(CATALOG.indexOf(ordered) / 12) + 1
     await page.goto(pageNo > 1 ? `/catalog?page=${pageNo}` : '/catalog')
     await expect(page.locator('.pcard', { hasText: ordered.title }).locator('.pcard__tag--pod_zakaz')).toHaveText('Под заказ')
   })
@@ -410,7 +410,7 @@ test.describe('Карта и адреса', () => {
     await expect(page.locator('.cline a').first()).toHaveAttribute('href', SITE.phoneHref)
     await expect(page.locator('#main')).toContainText(SITE.address)
     await expect(page.locator('#main')).toContainText(SITE.email)
-    await expect(page.locator('.sched')).toContainText('10:00 – 16:00')
+    await expect(page.locator('.sched')).toContainText('11:00 – 16:00')
     await expect(page.locator('.sched')).toContainText('выходной')
   })
 

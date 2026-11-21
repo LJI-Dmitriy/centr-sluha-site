@@ -74,7 +74,7 @@ export default function TimeInput({ name = 'time', required = false, id }) {
           </div>
           <div className="timepick__foot">
             <span className={outside ? 'timepick__warn' : ''}>
-              {outside ? 'центр в это время закрыт' : 'приём с 10:00 до 18:00, в субботу до 16:00'}
+              {outside ? 'центр в это время закрыт' : 'приём с 10:00 до 18:00, в субботу с 11:00 до 16:00'}
             </span>
             <button type="button" className="btn btn-primary btn-sm" onClick={confirm}>
               Готово

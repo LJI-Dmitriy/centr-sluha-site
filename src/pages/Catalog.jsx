@@ -42,7 +42,7 @@ const matchesFeature = (i, q) => {
 const filterLabel = (param, value) =>
   FILTERS.find((f) => f.param === param)?.options.find((o) => o.value === value)?.label || value
 
-const PER_PAGE = 6
+const PER_PAGE = 12
 
 /* Порядок вывода: значение в адресе → как сортируем список */
 const SORT_MODES = {

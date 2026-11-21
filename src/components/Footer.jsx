@@ -21,7 +21,7 @@ export default function Footer() {
               {SITE.name}<small>{SITE.tagline}</small>
             </span>
           </div>
-          <p className="ftr__about">Проверяем слух, подбираем и настраиваем слуховые аппараты. Центр в Краснодаре, выезд на дом по Краснодарскому краю и Адыгее.</p>
+          <p className="ftr__about">Тест-слуха и индивидуальный подбор слуховых аппаратов. Центр в Краснодаре, выезд на дом по Краснодарскому краю и Адыгее.</p>
           <button className="btn btn-light btn-sm" onClick={() => openForm('call')}>Заказать звонок</button>
         </div>
 
