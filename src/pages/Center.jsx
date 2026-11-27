@@ -92,7 +92,7 @@ export default function Center() {
           <Reveal>
             <span className="eyebrow">Запись</span>
             <h2 style={{ margin: '14px 0 16px' }}>Приходите на тест слуха</h2>
-            <p className="lead">Тест слуха и консультация сурдолога — бесплатно, без обязательства покупать аппарат.</p>
+            <p className="lead">Тест слуха и консультация специалиста — бесплатно, без обязательства покупать аппарат.</p>
           </Reveal>
           <Reveal className="form-card" delay={100}>
             <div className="form-card__head">

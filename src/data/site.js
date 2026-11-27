@@ -62,7 +62,7 @@ export const SLIDES = [
     eyebrow: 'Каталог',
     title: 'Аппараты производителей',
     text: 'ReSound, Phonak, Oticon, Исток-Аудио, Signia (Siemens), Widex — заушные, внутриушные и внутриканальные модели.',
-    text2: 'Точную модель подбирает сурдолог после теста слуха: смотрим на степень снижения слуха, образ жизни и бюджет.',
+    text2: 'Точную модель подбирает специалист после теста слуха: смотрим на степень снижения слуха, образ жизни и бюджет.',
     note: '',
     cta: 'Смотреть каталог',
     cover: '/img/models/resound-key.webp',
@@ -140,7 +140,7 @@ export const PROMOS = [
     note: '0 ₽',
     cover: '/photo/care.webp',
     body: [
-      { p: 'Чтобы получить полную профессиональную помощь сурдоакустика, не обязательно ехать в центр слуха — специалист может приехать к вам домой. У многих людей дальние поездки или выход из дома вызывают сложности в силу возраста, состояния здоровья или других причин. В нашем центре действует бесплатная услуга выезда специалиста на дом по Краснодарскому краю и Адыгее для подбора и настройки слуховых аппаратов.' },
+      { p: 'Чтобы получить полную профессиональную помощь по слуху, не обязательно ехать в центр слуха — специалист может приехать к вам домой. У многих людей дальние поездки или выход из дома вызывают сложности в силу возраста, состояния здоровья или других причин. В нашем центре действует бесплатная услуга выезда специалиста на дом по Краснодарскому краю и Адыгее для подбора и настройки слуховых аппаратов.' },
       { p: 'Специалист выезжает к вам со всем необходимым оборудованием: проводит консультацию, тест слуха, подбор и настройку аппарата под ваши пороги слуха прямо у вас дома. Объяснит правила ухода за аппаратом, порядок сушки и очистки.' },
       { note: '* Акция «Выезд на дом — бесплатно» действует при покупке слухового аппарата стоимостью от 25 000 ₽ или при покупке по электронному сертификату СФР. Центр предварительно согласовывает с вами дату выезда и может отказать в услуге при отсутствии свободных специалистов.' },
     ],
@@ -186,7 +186,7 @@ export const VISIT_GOALS = [
 /* ——— Услуги с ценами ——— */
 export const SERVICES = [
   { icon: 'wave', title: 'Тест слуха', price: 'бесплатно', text: 'Проверяем слух и разбираем результаты вместе со специалистом.' },
-  { icon: 'team', title: 'Консультация сурдолога', price: '1 500 ₽', text: 'Осмотр, рекомендации по коррекции слуха, ответы на вопросы.' },
+  { icon: 'team', title: 'Консультация специалиста', price: '1 500 ₽', text: 'Осмотр, рекомендации по коррекции слуха, ответы на вопросы.' },
   { icon: 'target', title: 'Настройка аппарата', price: 'от 1 000 ₽', text: 'Компьютерная настройка под вашу аудиограмму. При покупке у нас — бесплатно.' },
   { icon: 'ear', title: 'Индивидуальный вкладыш', price: '3 500 ₽', text: 'Слепок и изготовление вкладыша по форме уха.' },
   { icon: 'home', title: 'Выезд на дом', price: 'бесплатно', text: 'Специалист приезжает с оборудованием в согласованные дату и время.' },
@@ -321,6 +321,48 @@ const istokItem = ({ slug, title, p, ch, tag, onHome, short, points }) => {
     attrs: { brand: 'Исток-Аудио', form: 'Заушный', power: p, signal: 'Цифровой', channels: String(ch) },
   })
 }
+const ISTOK_POWERS = { P: 'Мощный (P)', M: 'Средняя мощность (M)', S: 'Средняя мощность (S)', SP: 'Сверхмощный (SP)', IS: 'Средняя мощность (IS)', IM: 'Средняя мощность (IM)', IP: 'Мощный (IP)', ISP: 'Сверхмощный (ISP)' }
+const ISTOK_MODELS = [
+  ...['P', 'M', 'S'].map((m, i) => ({ slug: `istok-prima-bte-12${m.toLowerCase()}`, title: `Исток-Аудио Прима BTE 12${m}`, p: ISTOK_POWERS[m], ch: 12, ...(i === 0 && { tag: 'Новое поколение', onHome: true }) })),
+  ...['P', 'M', 'S'].map((m) => ({ slug: `istok-prima-12${m.toLowerCase()}-rw`, title: `Исток-Аудио Прима 12${m} RW`, p: ISTOK_POWERS[m], ch: 12 })),
+  ...[[12, 'P'], [12, 'SP'], [24, 'P'], [24, 'SP']].map(([ch, m], i) => ({ slug: `istok-soprano-${ch}${m.toLowerCase()}-pr`, title: `Исток-Аудио Сопрано ${ch}${m} PR`, p: ISTOK_POWERS[m], ch, ...(i === 0 && { tag: 'Аккумулятор' }) })),
+  ...[4, 6, 8].flatMap((ch) => ['P', 'M', 'S', 'SP'].map((m) => ({ slug: `istok-runa-l-${ch}${m.toLowerCase()}`, title: `Исток-Аудио Руна L ${ch}${m}`, p: ISTOK_POWERS[m], ch }))),
+  ...[12, 20, 24].flatMap((ch) => ['P', 'M', 'S', 'SP'].map((m) => ({ slug: `istok-runa-pro-${ch}${m.toLowerCase()}`, title: `Исток-Аудио Руна Pro ${ch}${m}`, p: ISTOK_POWERS[m], ch, ...(ch === 12 && m === 'P' && { tag: 'Рекомендуем', onHome: true }) }))),
+  ...[12, 20, 24].flatMap((ch) => ['IS', 'IM', 'IP', 'ISP'].map((m) => ({ slug: `istok-runa-${ch}-${m.toLowerCase()}`, title: `Исток-Аудио Руна ${ch} ${m}`, p: ISTOK_POWERS[m], ch }))),
+].map(istokItem)
+
+/* Модели ReSound и Phonak из актуального каталога (без архивных серий) */
+const RZ_FORMS = ['Заушный', 'Заушный, с ресивером в ухе', 'Внутриушной', 'Внутриканальный']
+const RZ_POWERS = ["Средней мощности","Мощный","Сверхмощный","Определяется мощностью ресивера"]
+const RZ_IMGS = "rs_omnia_pbte_88|rs_omnia_77|rs_omnia_62|rs_omnia_61|rs_omnia_60|omnia_cic|962-800x600|562-800x600|561c-800x600|561-800x600|762-800x600|761c-800x600|384339d9b6bf5fcf195be9f17e8a05c8|61-drwc_1|961-800x600|en|en_88_800_600|linx2_88|linx2_77|linx2_62|linx2_61|lnq8u42irh1va31f2xfhxntd0v7gqow2|l53l9d5w958v53b1jpcy816eygmuh7el|re61-drwc|re61-drw|re62-drw_re62-drwt_1|key-cic-400|key-itc-400|71bfz3rm0ttukl80pbjrobz5f64zc58z|498|488|477|467|462|461|rs_ke_bte_77|terra-m-p6|terra-sp-p6|terra-up-p6|naida_l_sp|naida_l_up|naida_l_pr|naida_l_pr_90|phonak-sky-l-m-p1|phonak-sky-l-sp-p1|phonak-sky-l-up-p1|audeo_l-r|audeo_l-r_1|phonak_audeo_p-312|162c01eafb5f0742448029742011f4f6|naida_p-pr_hook_1|naida_p-up_1|naida-p-pr|400_400m|400_400pr|400_400|400_400pr-3c52|400_400sp|400_400-a699|audeo_m_13t|audeo_m_312|audeo_m_312t|audeo_m_r|bolero_b-m|bolero_b-p|bolero_b-pr|bolero_b-sp|audeo_b-direct|audeo_b_13|m_b|p_b|up_b|sp_b|bolero_v_p|8837305565214_packshot_naida_v_up_hook_050-0249-p2_png|8837241765918_packshot_naida_v_sp_hook_050-0245-p2_tif".split('|')
+const RZ_MODELS = "|OMNIA RU988-DWC|0|0|1|17|0|43\n|OMNIA RU977-DWC|0|0|0|17|1|11\n|OMNIA RU962-DRW|0|1|3|17|2|10\n|OMNIA RU961-DRW|0|1|3|17|3|10\n|OMNIA RU960-DRWC|0|1|3|17|4|11\n|OMNIA RU788-DWC|0|0|1|14|0|11\n|OMNIA RU777-DWC|0|0|0|14|1|11\n|OMNIA RU762-DRW|0|1|3|14|2|10\n|OMNIA RU761-DRW|0|1|3|14|3|10\n|OMNIA RU760-DRWC|0|1|3|14|4|11\n|OMNIA RU588-DWC|0|0|1|12|0|11\n|OMNIA RU577-DWC|0|0|0|12|1|11\n|OMNIA RU562-DRW|0|1|3|12|2|10\n|OMNIA RU561-DRW|0|1|3|12|3|10\n|OMNIA RU560-DRWC|0|1|3|12|4|11\n|OMNIA RU488-DWC|0|0|1|12|0|11\n|OMNIA RU477-DWC|0|0|0|12|1|11\n|OMNIA RU462-DRW|0|1|3|12|2|10\n|OMNIA RU461-DRW|0|1|3|12|3|10\n|OMNIA RU460-DRWC|0|1|3|12|4|11\n|OMNIA RU4CIC|0|3|3|12|5|8\n|OMNIA RU5CIC|0|3|3|12|5|8\n|OMNIA RU7CIC|0|3|3|14|5|8\n|OMNIA RU9CIC|0|3|3|17|5|8\n|ONE RT962-DRW|0|1|3|17|6|2\n|ONE RT562-DRW|0|1|3|12|7|2\n|ONE RT561-DRWC|0|1|3|12|8|3\n|ONE RT561-DRW|0|1|3|12|9|2\n|ONE RT762-DRW|0|1|3|14|10|2\n|ONE RT761-DRWC|0|1|3|14|11|3\n|ONE RT761-DRW|0|1|3|14|12|2\n|ONE RT961-DRWC|0|1|3|17|13|3\n|ONE RT961-DRW|0|1|3|17|14|2\n|ENZO Q EQ998-DWT|0|0|2|17|15|10\nenzo-q-eq998-dwt6456|ENZO Q EQ798-DWT|0|0|2|14|15|10\n|ENZO Q EQ598-DWT|0|0|2|12|15|10\n|ENZO Q EQ988-DWHT|0|0|1|17|16|10\n|ENZO Q EQ788-DWHT|0|0|1|14|16|10\n|ENZO Q EQ588-DWHT|0|0|1|12|16|10\n|LiNX2 LS788-DW|0|0|1|14|17|18\n|LiNX2 LS777-DW|0|0|0|14|18|18\n|LiNX2 LS762-DRW|0|1|3|14|19|18\n|LiNX2 LS761-DRW|0|1|3|14|20|18\n|LiNX2 LS588-DW|0|0|1|12|17|18\n|LiNX2 LS577-DW|0|0|0|12|18|18\n|LiNX2 LS562-DRW|0|1|3|12|19|18\n|LiNX Quattro RE577-DWT|0|0|0|12|21|2\n|LiNX Quattro RE788-DWT|0|0|1|14|22|2\n|LiNX Quattro RE777-DWT|0|0|0|14|21|2\nslukhovoy-apparat-linx-quattro-re988-dwt|LiNX Quattro RE988-DWT|0|0|1|17|22|2\nslukhovoy-apparat-linx-quattro-re588-dwt|LiNX Quattro RE588-DWT|0|0|1|12|22|2\nlinx-q-re961-drwc|LiNX Quattro RE961-DRWC|0|1|3|17|23|3\nlinx-q-re961-drw|LiNX Quattro RE961-DRW|0|1|3|17|24|2\nlinx-q-re962-drw|LiNX Quattro RE962-DRW|0|1|3|17|25|2\nlinx-q-re962-drwt|LiNX Quattro RE962-DRWT|0|1|3|17|25|2\n|LiNX Quattro RE761-DRWC|0|1|3|14|23|3\nlinx-q-re761-drw|LiNX Quattro RE761-DRW|0|1|3|14|24|2\n|LiNX Quattro RE762-DRW|0|1|3|14|25|2\n|LiNX Quattro RE762-DRWT|0|1|3|14|25|2\n|LiNX Quattro RE561-DRWC|0|1|3|12|23|3\n|LiNX Quattro RE561-DRW|0|1|3|12|24|2\n|LiNX Quattro RE562-DRW|0|1|3|12|25|2\n|LiNX Quattro RE562-DRWT|0|1|3|12|25|2\n|LiNX Quattro RE9CIC-W|0|3|3|17|26|10\n|LiNX Quattro RE7CIC-W|0|3|3|14|26|10\n|LiNX Quattro RE5CIC-W|0|3|3|12|26|10\n|LiNX Quattro RE9ITC-DWT|0|2|3|17|27|10\n|LiNX Quattro RE7ITC-DWT|0|2|3|14|27|10\n|LiNX Quattro RE5ITC-DWT|0|2|3|12|27|10\n|Key KE461-DRW|0|1|3|12|28|2\n|Key KE261-DRW|0|1|3|6|28|2\n|Key KE361-DRW|0|1|3|8|28|2\n|Key KE498-DW|0|0|2|12|29|2\n|Key KE488-DWH|0|0|1|12|30|2\n|Key KE477-DW|0|0|0|12|31|2\n|Key KE467-DW|0|0|0|12|32|2\n|Key KE462-DRW|0|1|3|12|33|2\n|Key KE461-DRWC|0|1|3|12|34|3\n|Key KE398-DW|0|0|2|8|29|2\n|Key KE388-DWH|0|0|1|8|30|2\n|Key KE377-DW|0|0|0|8|35|2\n|Key KE367-DW|0|0|0|8|32|2\n|Key KE362-DRW|0|1|3|8|33|2\n|Key KE298-DW|0|0|2|6|29|2\n|Key KE288-DWH|0|0|1|6|30|2\n|Key KE277-DW|0|0|0|6|31|2\n|Key KE267-DW|0|0|0|6|32|2\n|Key KE262-DRW|0|1|3|6|33|2\n|Key KE188-DWH|0|0|1|4|30|2\n|Key KE177-DW|0|0|0|4|31|2\n|Key KE4CIC-W|0|3|3|12|26|2\n|Key KE3CIC-W|0|3|3|8|26|2\n|Key KE4ITC-DW|0|2|3|12|27|2\n|Key KE3ITC-DW|0|2|3|8|27|2\n|Key KE2ITC-DW|0|2|3|6|27|2\n|ENZO2 EN598-DW|0|0|2|12|15|18\n|ENZO2 EN798-DW|0|0|2|14|15|18\nphonak-terra-_-bte-m|Terra+ BTE-M|1|0|0|10|36|10\nphonak-terra-_-bte-sp|Terra+ BTE-SP|1|0|1|10|37|10\nphonak-terra-_-bte-up|Terra+ BTE-UP|1|0|2|10|38|10\n|Terra BTE-M|1|0|0|8|36|10\n|Terra BTE-SP|1|0|1|8|37|10\n|Terra BTE-UP|1|0|2|8|38|10\n|Naida L30-SP|1|0|1|12|39|10\n|Naida L30-UP|1|0|2|12|40|10\n|Naida 30L-PR|1|0|1|12|41|11\n|Naida L50-SP|1|0|1|16|39|10\n|Naida L50-UP|1|0|2|16|40|10\n|Naida L50-PR|1|0|1|16|41|11\n|Naida L70-SP|1|0|1|20|39|10\n|Naida L70-UP|1|0|2|20|40|10\n|Naida L70-PR|1|0|1|20|41|11\n|Naida L90-SP|1|0|1|20|39|10\n|Naida L90-UP|1|0|2|20|40|10\n|Naida L90-PR|1|0|1|20|42|43\n|Sky L30-M|1|0|0|12|43|14\n|Sky L30-SP|1|0|1|12|44|14\n|Sky L30-UP|1|0|2|12|45|14\n|Sky L30-PR|1|0|1|12|41|15\n|Sky L50-M|1|0|0|16|43|14\n|Sky L50-SP|1|0|1|16|44|14\n|Sky L50-UP|1|0|2|16|45|15\n|Sky L50-PR|1|0|1|16|41|15\n|Sky L70-M|1|0|0|20|43|14\n|Sky L70-SP|1|0|1|20|44|14\n|Sky L70-UP|1|0|2|20|45|14\n|Sky L70-PR|1|0|1|20|41|15\n|Sky L90-M|1|0|0|20|43|14\n|Sky L90-SP|1|0|1|20|44|14\n|Sky L90-UP|1|0|2|20|45|14\n|Sky L90-PR|1|0|1|20|41|15\n|Audeo L30-R|1|1|3|12|46|11\n|Audeo L50-R|1|1|3|16|47|11\n|Audeo L70-R|1|1|3|20|46|11\n|Audeo L90-R|1|1|3|20|46|11\n|Audeo P30-312|1|1|3|12|48|10\n|Audeo P30-13T|1|1|3|12|49|10\n|Audeo P50-312|1|1|3|16|48|10\n|Audeo P70-312|1|1|3|20|48|10\n|Audeo P70-13T|1|1|3|20|49|10\n|Audeo P90-312|1|1|3|20|48|10\n|Audeo P90-13T|1|1|3|20|49|10\nphonak-naida-30p-pr|Naida P30-PR|1|0|1|12|50|3\nphonak-naida-30p-up|Naida P30-UP|1|0|2|12|51|2\nphonak-naida-50p-pr|Naida P50-PR|1|0|1|16|52|3\nphonak-naida-50p-up|Naida P50-UP|1|0|2|16|51|2\nphonak-naida-70p-pr|Naida P70-PR|1|0|1|20|52|3\nphonak-naida-70p-up|Naida P70-UP|1|0|2|20|51|2\nphonak-naida-90p-pr|Naida P90-PR|1|0|1|20|52|3\nphonak-naida-90p-up|Naida P90-UP|1|0|2|20|51|2\nbolero-m30-m|Bolero M30-M|1|0|0|8|53|2\nbolero-m30-pr|Bolero M30-PR|1|0|1|8|54|3\nbolero-m50-m|Bolero M50-M|1|0|0|12|53|2\nbolero-m50-pr|Bolero M50-PR|1|0|1|12|54|3\nbolero-m70-m|Bolero M70-M|1|0|0|16|53|2\nbolero-m70-pr|Bolero M70-PR|1|0|1|16|54|3\nbolero-m90-m|Bolero M90-M|1|0|0|20|53|2\nbolero-m90-pr|Bolero M90-PR|1|0|1|20|54|3\nslukhovoy-apparat-phonak-sky-m30-m|Sky M30-M|1|0|0|8|55|6\n|Sky M30-PR|1|0|1|8|56|7\n|Sky M30-SP|1|0|2|8|57|6\n|Sky M50-M|1|0|0|12|55|6\n|Sky M50-PR|1|0|1|12|56|7\n|Sky M50-SP|1|0|2|12|57|6\n|Sky M70-M|1|0|0|16|55|6\n|Sky M70-PR|1|0|1|16|56|7\n|Sky M70-SP|1|0|2|16|57|6\n|Sky M90-M|1|0|0|20|55|6\n|Sky M90-PR|1|0|1|20|56|7\n|Sky M90-SP|1|0|2|20|57|6\nnaida-m30-sp|Naida M30-SP|1|0|2|8|58|2\nnaida-m50-sp|Naida M50-SP|1|0|2|12|58|2\nnaida-m90-sp|Naida M90-SP|1|0|2|20|58|2\nnaida-m70-sp|Naida M70-SP|1|0|2|16|58|2\naudeo-m50-13t|Audeo M50-13T|1|1|3|12|59|2\naudeo-m50-312|Audeo M50-312|1|1|3|12|60|2\naudeo-m50-312t|Audeo M50-312T|1|1|3|12|61|2\naudeo-m70-13t|Audeo M70-13T|1|1|3|16|59|2\naudeo-m70-312|Audeo M70-312|1|1|3|16|60|2\naudeo-m70-312t|Audeo M70-312T|1|1|3|16|61|2\naudeo-m70-r|Audeo M70-R|1|1|3|16|62|3\naudeo-m90-13t|Audeo M90-13T|1|1|3|20|59|2\naudeo-m90-312|Audeo M90-312|1|0|0|20|60|2\naudeo-m90-312t|Audeo M90-312T|1|1|3|20|61|2\naudeo-m90-r|Audeo M90-R|1|1|3|20|62|3\nbolero-b30-m|Bolero B30-M|1|0|0|8|63|2\nbolero-b30-p|Bolero B30-P|1|0|1|8|64|2\nbolero-b50-pr|Bolero B50-PR|1|0|1|12|65|3\nbolero-b50-m|Bolero B50-M|1|0|0|12|63|2\nbolero-b50-p|Bolero B50-P|1|0|1|12|64|2\nbolero-b50-sp|Bolero B50-SP|1|0|1|12|66|2\nbolero-b70-m|Bolero B70-M|1|0|0|16|63|2\nbolero-b70-p|Bolero B70-P|1|0|1|16|64|2\naudeo-b90-direct|Audeo B90-Direct|1|1|3|20|67|2\naudeo-b90-13|Audeo B90-13|1|1|3|20|68|2\nsky-v50-m|Sky V50-M|1|0|0|12|69|6\nsky-v50-p|Sky V50-P|1|0|1|12|70|6\nsky-v50-up|Sky V50-UP|1|0|2|12|71|6\nsky-v70-p|Sky V70-P|1|0|1|16|70|6\nsky-v70-sp|Sky V70-SP|1|0|2|16|72|6\nsky-v70-up|Sky V70-UP|1|0|2|16|71|6\nsky-v90-sp|Sky V90-SP|1|0|2|20|72|6\nsky-v90-up|Sky V90-UP|1|0|2|20|71|6\nbolero-v90-p|Bolero V90 P|1|0|1|20|73|2\nnaida-v50-up|Naida V50 UP|1|0|2|12|74|2\nnaida-v50-sp|Naida V50 SP|1|0|2|12|75|2\nnaida-v70-sp|Naida V70 SP|1|0|2|16|75|2\nnaida-v90-sp|Naida V90 SP|1|0|2|20|75|2".split('\n').map((row) => {
+  const [s, name, b, f, pw, ch, im, fl] = row.split('|')
+  const brand = +b ? 'Phonak' : 'ReSound'
+  const slug = s || ((+b ? 'phonak-' : '') + name).toLowerCase().replace(/\+/g, '-').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
+  const flags = +fl
+  const rech = flags & 1
+  const smart = flags & 2
+  const kids = flags & 4
+  const bodyWord = +f === 3 ? 'Внутриканальный' : +f === 2 ? 'Внутриушной' : +f === 1 ? 'Компактный заушный (RIC)' : (+pw === 2 ? 'Сверхмощный заушный' : +pw === 1 ? 'Мощный заушный' : 'Заушный')
+  return item({
+    slug,
+    img: `/img/models/rz/${RZ_IMGS[+im]}.webp`,
+    category: +f >= 2 ? 'ite' : 'bte',
+    title: `${brand} ${name}`,
+    tag: flags & 8 ? 'Новинка' : null,
+    ...(flags & 16 ? { stock: 'pod_zakaz' } : {}),
+    onHome: Boolean(flags & 32),
+    short: `${kids ? 'Детский ' + bodyWord.toLowerCase() : bodyWord} цифровой аппарат (${ch} кан.)${rech ? ' на литий-ионном аккумуляторе' : ''}${smart ? ', со связью со смартфоном' : ''}.`,
+    price: '',
+    old: null,
+    points: [
+      rech ? 'Литий-ионный аккумулятор' : kids ? 'Детская серия' : 'Цифровая обработка звука',
+      smart ? 'Связь со смартфоном' : 'Подавление шума и свиста',
+      `${ch} каналов настройки`,
+    ],
+    attrs: { brand, form: RZ_FORMS[+f], power: RZ_POWERS[+pw], signal: 'Цифровой', channels: ch },
+  })
+})
 export const CATALOG = [
   item({
     slug: 'signia-motion-2px',
@@ -368,7 +410,7 @@ export const CATALOG = [
     price: '7 890 ₽',
     old: '8 900 ₽',
     points: ['Усиление 54 дБ', 'Без свиста', 'Лёгкий корпус'],
-    attrs: { brand: 'ReSound', form: 'Заушный', power: 'нет данных', signal: 'Цифровой', channels: 'нет данных' },
+    attrs: { brand: 'ReSound', form: 'Заушный', signal: 'Цифровой' },
   }),
   item({
     slug: 'oticon-ruby-1-minirite',
@@ -407,18 +449,6 @@ export const CATALOG = [
     attrs: { brand: 'ReSound', form: 'Заушный', power: 'нет данных', signal: 'Цифровой', channels: '12' },
   }),
   item({
-    slug: 'phonak-naida-m50-sp',
-    img: '/cover/device.svg',
-    category: 'bte',
-    title: 'Phonak Naida M50-SP',
-    tag: 'мощный',
-    short: 'Сверхмощный заушный аппарат при тяжёлой и глубокой потере слуха.',
-    price: '95 000 ₽',
-    old: null,
-    points: ['Усиление до 141 дБ', 'Bluetooth и телефон напрямую', 'Влагозащита IP68'],
-    attrs: { brand: 'Phonak', form: 'Заушный', power: 'Сверхмощный', signal: 'Цифровой', channels: 'нет данных' },
-  }),
-  item({
     slug: 'signia-silk-1px',
     img: '/cover/device.svg',
     category: 'ite',
@@ -454,141 +484,8 @@ export const CATALOG = [
     points: ['Крупный регулятор', 'Работает от батарейки 13', 'Подходит для первого аппарата'],
     attrs: { brand: 'Исток-Аудио', form: 'Заушный', power: 'нет данных', signal: 'Цифровой', channels: 'нет данных' },
   }),
-  item({
-    slug: 'resound-key',
-    img: '/img/models/resound-key.webp',
-    category: 'bte',
-    title: 'ReSound Key',
-    tag: 'Рекомендуем',
-    onHome: true,
-    short: 'Технологии премиальных линеек ReSound в базовом сегменте — для любой степени потери слуха.',
-    price: '',
-    old: null,
-    points: ['Звонки и музыка со смартфона', 'Аккумулятор — до 30 часов работы', 'Заушные, RIE и внутриушные модели'],
-    attrs: { brand: 'ReSound', form: 'Заушные, с ресивером в ухе, внутриушные', power: 'Ресиверы LP, MP, HP и UP, есть сверхмощные заушные', signal: 'Цифровой' },
-  }),
-  item({
-    slug: 'resound-omnia',
-    img: '/img/models/resound-omnia.webp',
-    category: 'bte',
-    title: 'ReSound OMNIA',
-    tag: 'Новинка',
-    onHome: true,
-    short: '«Передний фокус»: речь собеседника разборчива даже в очень шумном месте.',
-    price: '',
-    old: null,
-    points: ['Речь собеседника слышна в шуме', 'Звонки и музыка с iPhone и Android', 'Есть перезаряжаемые модели'],
-    attrs: { brand: 'ReSound', form: 'С ресивером в ухе, заушные, внутриушные', signal: 'Цифровой' },
-  }),
-  item({
-    slug: 'resound-one',
-    img: '/img/models/resound-one.webp',
-    category: 'bte',
-    title: 'ReSound ONE',
-    tag: null,
-    short: 'Третий микрофон прямо в ухе — звук максимально похож на естественный.',
-    price: '',
-    old: null,
-    points: ['Третий микрофон в ухе — естественный звук', 'Аккумулятор — до 30 часов', 'Звонки и музыка с iPhone и Android'],
-    attrs: { brand: 'ReSound', form: 'Заушный, с ресивером в ухе', power: 'Ресиверы LP, MP, HP, UP и M&RIE', signal: 'Цифровой', channels: 'от 12 до 17' },
-  }),
-  item({
-    slug: 'resound-enzo-q',
-    img: '/img/models/resound-enzo-q.webp',
-    category: 'bte',
-    title: 'ReSound ENZO Q',
-    tag: null,
-    short: 'Сверхмощный аппарат при тяжёлой и глубокой потере слуха, звук — прямо со смартфона.',
-    price: '',
-    old: null,
-    points: ['Для тяжёлой и глубокой потери слуха', 'Звонки и музыка с iPhone и Android', 'Защита от пыли и влаги IP68'],
-    attrs: { brand: 'ReSound', form: 'Заушный', power: 'Сверхмощный', signal: 'Цифровой' },
-  }),
-  istokItem({ slug: 'istok-prima-bte-12p', title: 'Исток-Аудио Прима BTE 12P', p: 'Мощный (P)', ch: 12, tag: 'Новое поколение', onHome: true }),
-  istokItem({ slug: 'istok-prima-bte-12m', title: 'Исток-Аудио Прима BTE 12M', p: 'Средняя мощность (M)', ch: 12 }),
-  istokItem({ slug: 'istok-prima-bte-12s', title: 'Исток-Аудио Прима BTE 12S', p: 'Средняя мощность (S)', ch: 12 }),
-  istokItem({ slug: 'istok-prima-12p-rw', title: 'Исток-Аудио Прима 12P RW', p: 'Мощный (P)', ch: 12 }),
-  istokItem({ slug: 'istok-prima-12m-rw', title: 'Исток-Аудио Прима 12M RW', p: 'Средняя мощность (M)', ch: 12 }),
-  istokItem({ slug: 'istok-prima-12s-rw', title: 'Исток-Аудио Прима 12S RW', p: 'Средняя мощность (S)', ch: 12 }),
-  istokItem({ slug: 'istok-soprano-12p-pr', title: 'Исток-Аудио Сопрано 12P PR', p: 'Мощный (P)', ch: 12, tag: 'Аккумулятор' }),
-  istokItem({ slug: 'istok-soprano-12sp-pr', title: 'Исток-Аудио Сопрано 12SP PR', p: 'Сверхмощный (SP)', ch: 12 }),
-  istokItem({ slug: 'istok-soprano-24p-pr', title: 'Исток-Аудио Сопрано 24P PR', p: 'Мощный (P)', ch: 24 }),
-  istokItem({ slug: 'istok-soprano-24sp-pr', title: 'Исток-Аудио Сопрано 24SP PR', p: 'Сверхмощный (SP)', ch: 24 }),
-  istokItem({ slug: 'istok-runa-l-4p', title: 'Исток-Аудио Руна L 4P', p: 'Мощный (P)', ch: 4 }),
-  istokItem({ slug: 'istok-runa-l-4m', title: 'Исток-Аудио Руна L 4M', p: 'Средняя мощность (M)', ch: 4 }),
-  istokItem({ slug: 'istok-runa-l-4s', title: 'Исток-Аудио Руна L 4S', p: 'Средняя мощность (S)', ch: 4 }),
-  istokItem({ slug: 'istok-runa-l-4sp', title: 'Исток-Аудио Руна L 4SP', p: 'Сверхмощный (SP)', ch: 4 }),
-  istokItem({ slug: 'istok-runa-l-6p', title: 'Исток-Аудио Руна L 6P', p: 'Мощный (P)', ch: 6 }),
-  istokItem({ slug: 'istok-runa-l-6m', title: 'Исток-Аудио Руна L 6M', p: 'Средняя мощность (M)', ch: 6 }),
-  istokItem({ slug: 'istok-runa-l-6s', title: 'Исток-Аудио Руна L 6S', p: 'Средняя мощность (S)', ch: 6 }),
-  istokItem({ slug: 'istok-runa-l-6sp', title: 'Исток-Аудио Руна L 6SP', p: 'Сверхмощный (SP)', ch: 6 }),
-  istokItem({ slug: 'istok-runa-l-8p', title: 'Исток-Аудио Руна L 8P', p: 'Мощный (P)', ch: 8 }),
-  istokItem({ slug: 'istok-runa-l-8m', title: 'Исток-Аудио Руна L 8M', p: 'Средняя мощность (M)', ch: 8 }),
-  istokItem({ slug: 'istok-runa-l-8s', title: 'Исток-Аудио Руна L 8S', p: 'Средняя мощность (S)', ch: 8 }),
-  istokItem({ slug: 'istok-runa-l-8sp', title: 'Исток-Аудио Руна L 8SP', p: 'Сверхмощный (SP)', ch: 8 }),
-  istokItem({ slug: 'istok-runa-pro-12p', title: 'Исток-Аудио Руна Pro 12P', p: 'Мощный (P)', ch: 12, tag: 'Рекомендуем', onHome: true }),
-  istokItem({ slug: 'istok-runa-pro-12m', title: 'Исток-Аудио Руна Pro 12M', p: 'Средняя мощность (M)', ch: 12 }),
-  istokItem({ slug: 'istok-runa-pro-12s', title: 'Исток-Аудио Руна Pro 12S', p: 'Средняя мощность (S)', ch: 12 }),
-  istokItem({ slug: 'istok-runa-pro-12sp', title: 'Исток-Аудио Руна Pro 12SP', p: 'Сверхмощный (SP)', ch: 12 }),
-  istokItem({ slug: 'istok-runa-pro-20p', title: 'Исток-Аудио Руна Pro 20P', p: 'Мощный (P)', ch: 20 }),
-  istokItem({ slug: 'istok-runa-pro-20m', title: 'Исток-Аудио Руна Pro 20M', p: 'Средняя мощность (M)', ch: 20 }),
-  istokItem({ slug: 'istok-runa-pro-20s', title: 'Исток-Аудио Руна Pro 20S', p: 'Средняя мощность (S)', ch: 20 }),
-  istokItem({ slug: 'istok-runa-pro-20sp', title: 'Исток-Аудио Руна Pro 20SP', p: 'Сверхмощный (SP)', ch: 20 }),
-  istokItem({ slug: 'istok-runa-pro-24p', title: 'Исток-Аудио Руна Pro 24P', p: 'Мощный (P)', ch: 24 }),
-  istokItem({ slug: 'istok-runa-pro-24m', title: 'Исток-Аудио Руна Pro 24M', p: 'Средняя мощность (M)', ch: 24 }),
-  istokItem({ slug: 'istok-runa-pro-24s', title: 'Исток-Аудио Руна Pro 24S', p: 'Средняя мощность (S)', ch: 24 }),
-  istokItem({ slug: 'istok-runa-pro-24sp', title: 'Исток-Аудио Руна Pro 24SP', p: 'Сверхмощный (SP)', ch: 24 }),
-  istokItem({ slug: 'istok-runa-12-is', title: 'Исток-Аудио Руна 12 IS', p: 'Средняя мощность (IS)', ch: 12 }),
-  istokItem({ slug: 'istok-runa-12-im', title: 'Исток-Аудио Руна 12 IM', p: 'Средняя мощность (IM)', ch: 12 }),
-  istokItem({ slug: 'istok-runa-12-ip', title: 'Исток-Аудио Руна 12 IP', p: 'Мощный (IP)', ch: 12 }),
-  istokItem({ slug: 'istok-runa-12-isp', title: 'Исток-Аудио Руна 12 ISP', p: 'Сверхмощный (ISP)', ch: 12 }),
-  istokItem({ slug: 'istok-runa-20-is', title: 'Исток-Аудио Руна 20 IS', p: 'Средняя мощность (IS)', ch: 20 }),
-  istokItem({ slug: 'istok-runa-20-im', title: 'Исток-Аудио Руна 20 IM', p: 'Средняя мощность (IM)', ch: 20 }),
-  istokItem({ slug: 'istok-runa-20-ip', title: 'Исток-Аудио Руна 20 IP', p: 'Мощный (IP)', ch: 20 }),
-  istokItem({ slug: 'istok-runa-20-isp', title: 'Исток-Аудио Руна 20 ISP', p: 'Сверхмощный (ISP)', ch: 20 }),
-  istokItem({ slug: 'istok-runa-24-is', title: 'Исток-Аудио Руна 24 IS', p: 'Средняя мощность (IS)', ch: 24 }),
-  istokItem({ slug: 'istok-runa-24-im', title: 'Исток-Аудио Руна 24 IM', p: 'Средняя мощность (IM)', ch: 24 }),
-  istokItem({ slug: 'istok-runa-24-ip', title: 'Исток-Аудио Руна 24 IP', p: 'Мощный (IP)', ch: 24 }),
-  istokItem({ slug: 'istok-runa-24-isp', title: 'Исток-Аудио Руна 24 ISP', p: 'Сверхмощный (ISP)', ch: 24 }),
-  item({
-    slug: 'resound-linx-quattro',
-    img: '/img/models/resound-linx-quattro.webp',
-    category: 'bte',
-    title: 'ReSound LiNX Quattro',
-    tag: null,
-    stock: 'pod_zakaz',
-    short: 'Расширенная полоса звука: тонкие детали и музыка без искажений.',
-    price: '',
-    old: null,
-    points: ['Насыщенный звук и музыкальный режим', 'Перезаряжаемая модель RIE 61', 'Заушные, RIE и внутриушные модели'],
-    attrs: { brand: 'ReSound', form: 'Заушные, с ресивером в ухе, внутриушные', power: 'Ресиверы LP, MP, HP и UP', signal: 'Цифровой' },
-  }),
-  item({
-    slug: 'resound-linx2',
-    img: '/img/models/resound-linx2.webp',
-    category: 'bte',
-    title: 'ReSound LiNX2',
-    tag: null,
-    stock: 'pod_zakaz',
-    short: 'Технология «Звук вокруг» и прямая связь с iPhone.',
-    price: '',
-    old: null,
-    points: ['Прямая связь с iPhone — как стереогарнитура', 'Ресиверы четырёх мощностей', 'Терапия ушного шума в приложении'],
-    attrs: { brand: 'ReSound', form: 'С ресивером в ухе, заушные', power: 'Ресиверы LP, MP, HP и UP, мощная модель LS88', signal: 'Цифровой' },
-  }),
-  item({
-    slug: 'resound-enzo2',
-    img: '/img/models/resound-enzo2.webp',
-    category: 'bte',
-    title: 'ReSound ENZO2',
-    tag: null,
-    stock: 'pod_zakaz',
-    short: 'Компактный мощный аппарат при тяжёлой и глубокой потере слуха.',
-    price: '',
-    old: null,
-    points: ['Для тяжёлой и глубокой потери слуха', 'Мощный, супермощный и сверхмощный', '10 цветов корпуса'],
-    attrs: { brand: 'ReSound', form: 'Заушный', power: 'Мощный, супермощный и сверхмощный', signal: 'Цифровой' },
-  }),
+  ...ISTOK_MODELS,
+  ...RZ_MODELS,
   item({
     slug: 'batareyki-power-one',
     img: '/cover/device.svg',
@@ -618,7 +515,7 @@ export const CATALOG = [
     category: 'services',
     title: 'Тест слуха',
     tag: null,
-    short: 'Тест слуха и разбор результатов с сурдологом.',
+    short: 'Тест слуха и разбор результатов со специалистом.',
     price: '0 ₽',
     old: null,
     unit: 'приём',
@@ -715,11 +612,11 @@ export const NEWS = [
     tag: 'События',
     date: '28 июля 2026',
     title: 'День открытых дверей 20 сентября',
-    excerpt: 'Тест слуха без записи, чистка аппарата и ответы сурдолога.',
+    excerpt: 'Тест слуха без записи, чистка аппарата и ответы специалиста.',
     body: [
       'В субботу 20 сентября центр работает в режиме открытых дверей с 10:00 до 18:00.',
       'В этот день проверить слух можно без записи, а аппарат любого производителя почистят бесплатно.',
-      'Сурдологи ответят на вопросы о подборе и уходе — приходите с родственниками.',
+      'Специалисты ответят на вопросы о подборе и уходе — приходите с родственниками.',
     ],
   },
   {
@@ -827,9 +724,9 @@ export const SCHEDULE = [
 /* ——— Специалисты и отзывы ——— */
 /* img: путь к фото в public/img; пока не заполнен — на месте снимка чёрный блок */
 export const DOCTORS = [
-  { img: null, name: 'Анна Соколова', role: 'Сурдолог, главный врач', exp: '18 лет практики' },
-  { img: null, name: 'Михаил Орлов', role: 'Сурдолог-оториноларинголог', exp: '12 лет практики' },
-  { img: null, name: 'Ольга Лебедева', role: 'Сурдопедагог', exp: '9 лет практики' },
+  { img: null, name: 'Анна Соколова', role: 'Специалист, главный врач', exp: '18 лет практики' },
+  { img: null, name: 'Михаил Орлов', role: 'Специалист по слухопротезированию', exp: '12 лет практики' },
+  { img: null, name: 'Ольга Лебедева', role: 'Педагог по развитию слуха', exp: '9 лет практики' },
   { img: null, name: 'Игорь Власов', role: 'Аудиолог-настройщик', exp: '15 лет практики' },
 ]
 

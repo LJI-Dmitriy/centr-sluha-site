@@ -36,7 +36,7 @@ export default function About() {
       <section className="section section--tight" style={{ paddingTop: 'clamp(28px, 4vw, 48px)' }}>
         <div className="container about-split">
           <Reveal>
-            <Ph ratio="4 / 3" src="/photo/consult.webp" alt="Приём сурдолога" fit="cover" className="about-split__ph" />
+            <Ph ratio="4 / 3" src="/photo/consult.webp" alt="Приём специалиста" fit="cover" className="about-split__ph" />
           </Reveal>
           <Reveal delay={100}>
             <span className="eyebrow">Как мы работаем</span>
@@ -46,7 +46,7 @@ export default function About() {
               около 40 минут и ничего не стоят — заключение остаётся у вас, даже если покупать вы ничего не станете.
             </p>
             <ul className="form-split__list">
-              <li><Icon name="check" size={16} /> Сурдолог объясняет результат понятным языком</li>
+              <li><Icon name="check" size={16} /> Специалист объясняет результат понятным языком</li>
               <li><Icon name="check" size={16} /> Предлагаем варианты в вашем бюджете, а не самый дорогой</li>
               <li><Icon name="check" size={16} /> Настраиваем и донастраиваем без доплат</li>
             </ul>

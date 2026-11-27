@@ -123,7 +123,7 @@ export default function News() {
           <div className="band">
             <div>
               <h2>Не нашли ответ?</h2>
-              <p className="lead">Напишите вопрос — сурдолог ответит в течение рабочего дня.</p>
+              <p className="lead">Напишите вопрос — специалист ответит в течение рабочего дня.</p>
             </div>
             <button className="btn btn-primary" onClick={() => openForm('ask')}>Задать вопрос <Icon name="arrow" size={18} /></button>
           </div>

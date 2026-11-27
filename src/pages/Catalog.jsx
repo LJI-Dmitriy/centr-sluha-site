@@ -204,7 +204,7 @@ export default function Catalog() {
             <button className="btn btn-ghost btn-sm btn-block" onClick={() => setCat(null)}>Сбросить фильтры</button>
             <div className="filters__help">
               <h4>Не знаете, что выбрать?</h4>
-              <p>Опишите ситуацию — сурдолог подскажет подходящий тип аппарата.</p>
+              <p>Опишите ситуацию — специалист подскажет подходящий тип аппарата.</p>
               <button className="btn btn-primary btn-sm btn-block" onClick={() => openForm('ask')}>Задать вопрос</button>
             </div>
             </div>
@@ -234,7 +234,7 @@ export default function Catalog() {
               <div className="cart-empty">
                 <span className="cart-empty__ic"><Icon name="search" size={30} /></span>
                 <h3>Под этот фильтр ничего не нашлось</h3>
-                <p>Сбросьте фильтр или спросите у сурдолога — подберём модель под ваш случай.</p>
+                <p>Сбросьте фильтр или спросите у специалиста — подберём модель под ваш случай.</p>
                 <button className="btn btn-primary" onClick={() => setParams({})}>Показать все модели</button>
               </div>
             )}

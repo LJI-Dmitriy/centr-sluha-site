@@ -49,7 +49,7 @@ export default function NewsItem() {
             <div className="form-card article__form">
               <div className="form-card__head">
                 <h3>Остались вопросы?</h3>
-                <p>Напишите — ответит сурдолог, а не менеджер.</p>
+                <p>Напишите — ответит специалист, а не менеджер.</p>
               </div>
               <RequestForm variant="ask" />
             </div>

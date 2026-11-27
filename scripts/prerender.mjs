@@ -24,34 +24,42 @@ const server = await preview({ preview: { port: 4179, strictPort: true } })
 // поэтому путь страницы просто дописываем к нему
 const origin = server.resolvedUrls.local[0].replace(/\/$/, '')
 const browser = await chromium.launch()
-const page = await browser.newPage()
-// карта Яндекса для готового HTML не нужна, а её виджет всё время что-то догружает,
-// и страница с картой не дожидалась конца загрузки — сборка падала по таймауту
-await page.route(/yandex|yastatic/, (r) => r.abort())
 
-for (const route of routes) {
-  const url = origin + route
-  await page.goto(url, { waitUntil: 'networkidle' })
-  await page.waitForSelector('#main h1, #main h2', { timeout: 10000 })
-  // блоки проявляются при прокрутке — проматываем страницу, иначе в сохранённом
-  // HTML они останутся прозрачными и человек без скриптов увидит пустоту
-  const html = '<!doctype html>\n' + await page.evaluate(async () => {
-    for (let y = 0; y < document.body.scrollHeight; y += window.innerHeight) {
-      window.scrollTo(0, y)
-      await new Promise((r) => setTimeout(r, 60))
-    }
-    window.scrollTo(0, 0)
-    await new Promise((r) => setTimeout(r, 400))
-    // снимок делаем сразу после того, как проявили блоки: иначе страница
-    // успевает перерисоваться и они снова станут прозрачными
-    document.querySelectorAll('.reveal').forEach((el) => el.classList.add('in'))
-    return document.documentElement.outerHTML
-  })
-  const file = join('dist', route === '/' ? 'index.html' : `${route.replace(/^\//, '')}/index.html`)
-  mkdirSync(dirname(file), { recursive: true })
-  writeFileSync(file, html)
-  console.log('готово:', route)
+let cursor = 0
+async function worker() {
+  const page = await browser.newPage()
+  // карта Яндекса для готового HTML не нужна, а её виджет всё время что-то догружает,
+  // и страница с картой не дожидалась конца загрузки — сборка падала по таймауту
+  await page.route(/yandex|yastatic/, (r) => r.abort())
+
+  while (cursor < routes.length) {
+    const route = routes[cursor++]
+    const url = origin + route
+    await page.goto(url, { waitUntil: 'networkidle' })
+    await page.waitForSelector('#main h1, #main h2', { timeout: 10000 })
+    // блоки проявляются при прокрутке — проматываем страницу, иначе в сохранённом
+    // HTML они останутся прозрачными и человек без скриптов увидит пустоту
+    const html = '<!doctype html>\n' + await page.evaluate(async () => {
+      for (let y = 0; y < document.body.scrollHeight; y += window.innerHeight) {
+        window.scrollTo(0, y)
+        await new Promise((r) => setTimeout(r, 60))
+      }
+      window.scrollTo(0, 0)
+      await new Promise((r) => setTimeout(r, 400))
+      // снимок делаем сразу после того, как проявили блоки: иначе страница
+      // успевает перерисоваться и они снова станут прозрачными
+      document.querySelectorAll('.reveal').forEach((el) => el.classList.add('in'))
+      return document.documentElement.outerHTML
+    })
+    const file = join('dist', route === '/' ? 'index.html' : `${route.replace(/^\//, '')}/index.html`)
+    mkdirSync(dirname(file), { recursive: true })
+    writeFileSync(file, html)
+    console.log('готово:', route)
+  }
+  await page.close()
 }
+
+await Promise.all(Array.from({ length: 6 }, () => worker()))
 
 await browser.close()
 server.httpServer.close()
