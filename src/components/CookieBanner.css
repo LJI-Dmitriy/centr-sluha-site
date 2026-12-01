@@ -1,4 +1,4 @@
-.cookie-bar {
+.site-notice {
   position: fixed;
   left: 16px;
   right: 16px;
@@ -18,22 +18,22 @@
   box-shadow: 0 12px 32px rgba(24, 34, 47, 0.14);
 }
 
-.cookie-bar__text {
+.site-notice__text {
   margin: 0;
   font-size: 0.88rem;
   line-height: 1.4;
   color: inherit;
 }
 
-.cookie-bar__actions {
+.site-notice__actions {
   display: flex;
   align-items: center;
   gap: 10px;
   flex-shrink: 0;
 }
 
-.cookie-bar__link,
-.cookie-bar__btn {
+.site-notice__link,
+.site-notice__btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -41,7 +41,7 @@
   white-space: nowrap;
 }
 
-.cookie-bar__link {
+.site-notice__link {
   padding: 0 10px;
   font-size: 0.88rem;
   font-weight: 600;
@@ -51,19 +51,19 @@
 }
 
 @media (max-width: 1023px) {
-  .cookie-bar {
+  .site-notice {
     bottom: calc(80px + env(safe-area-inset-bottom));
   }
 }
 
 @media (max-width: 600px) {
-  .cookie-bar {
+  .site-notice {
     flex-direction: column;
     align-items: stretch;
     gap: 10px;
   }
 
-  .cookie-bar__actions {
+  .site-notice__actions {
     justify-content: flex-end;
   }
 }

@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import './CookieBanner.css'
 
-const STORAGE_KEY = 'cookie_ok'
+const STORAGE_KEY = 'notice_ok'
 
 export default function CookieBanner() {
   const [visible, setVisible] = useState(false)
@@ -25,13 +25,13 @@ export default function CookieBanner() {
   }
 
   return (
-    <aside className="cookie-bar" role="region" aria-label="Уведомление о cookie">
-      <p className="cookie-bar__text">
+    <aside className="site-notice" role="region" aria-label="Уведомление сайта">
+      <p className="site-notice__text">
         Мы используем файлы cookie (в том числе для работы Яндекс Карт), чтобы сайт работал корректно.
       </p>
-      <div className="cookie-bar__actions">
-        <Link to="/privacy" className="cookie-bar__link">Подробнее</Link>
-        <button type="button" className="btn btn-primary btn-sm cookie-bar__btn" onClick={accept}>
+      <div className="site-notice__actions">
+        <Link to="/privacy" className="site-notice__link">Подробнее</Link>
+        <button type="button" className="btn btn-primary btn-sm site-notice__btn" onClick={accept}>
           Принять
         </button>
       </div>
