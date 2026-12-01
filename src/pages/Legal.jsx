@@ -34,12 +34,9 @@ export default function Legal({ doc = 'privacy' }) {
               <section key={i} id={`s-${i}`}>
                 <h2>{s.n}. {s.title}</h2>
                 {s.body.map((p, j) => <p key={j}>{p}</p>)}
-                {i === 1 && (
+                {s.list && (
                   <ul className="prose__list">
-                    <li>перезвонить и согласовать время приёма;</li>
-                    <li>ответить на вопрос, заданный через форму;</li>
-                    <li>напомнить о записи накануне визита;</li>
-                    <li>сохранить историю обращений внутри центра.</li>
+                    {s.list.map((li, k) => <li key={k}>{li}</li>)}
                   </ul>
                 )}
               </section>

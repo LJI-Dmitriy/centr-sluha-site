@@ -4,6 +4,7 @@ import Header from './components/Header'
 import Footer from './components/Footer'
 import StickyActions from './components/StickyActions'
 import MobileBar from './components/MobileBar'
+import CookieBanner from './components/CookieBanner'
 import ErrorBoundary from './components/ErrorBoundary'
 import { RequestProvider } from './components/RequestModal'
 import { CartProvider } from './components/CartContext'
@@ -74,6 +75,7 @@ export default function App() {
           <StickyActions />
           <MobileBar />
           <Footer />
+          <CookieBanner />
         </RequestProvider>
       </CartProvider>
     </ContentProvider>

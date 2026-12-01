@@ -63,4 +63,17 @@ await Promise.all(Array.from({ length: 6 }, () => worker()))
 
 await browser.close()
 server.httpServer.close()
+
+const siteBase = (process.env.VITE_SITE_URL || 'https://tochkasluha.ru').replace(/\/$/, '')
+const sitemap = [
+  '<?xml version="1.0" encoding="UTF-8"?>',
+  '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+  ...routes
+    .filter((r) => r !== '/cart')
+    .map((r) => `  <url><loc>${siteBase}${r === '/' ? '/' : `${r}/`}</loc></url>`),
+  '</urlset>',
+  '',
+].join('\n')
+writeFileSync(join('dist', 'sitemap.xml'), sitemap)
+
 console.log(`\nСтраниц разложено: ${routes.length}`)
