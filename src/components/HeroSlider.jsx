@@ -2,17 +2,18 @@ import { useState } from 'react'
 import Icon from './Icon'
 import Ph from './Ph'
 import { useRequestForm } from './RequestModal'
-import { SLIDES } from '../data/site'
+import { useContent } from './ContentContext'
 import './HeroSlider.css'
 
 /* Первый экран: слайдер с предложениями центра.
    Слайды листаются вручную — сами не перелистываются. */
 export default function HeroSlider() {
+  const { SLIDES } = useContent()
   const [i, setI] = useState(0)
   const openForm = useRequestForm()
 
   const go = (d) => setI((v) => (v + d + SLIDES.length) % SLIDES.length)
-  const s = SLIDES[i]
+  const s = SLIDES[i % SLIDES.length] || SLIDES[0]
 
   return (
     <section className="hslider">

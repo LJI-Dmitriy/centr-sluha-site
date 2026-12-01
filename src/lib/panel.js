@@ -5,7 +5,7 @@
    отвечает, эти данные замещает. Заявки при недоступной панели уходят
    прежним путём — сообщением или письмом. */
 
-import { CATALOG as BUILTIN_CATALOG, NEWS as BUILTIN_NEWS, PROMOS as BUILTIN_PROMOS } from '../data/site'
+import { CATALOG as BUILTIN_CATALOG, NEWS as BUILTIN_NEWS, PROMOS as BUILTIN_PROMOS, SLIDES as BUILTIN_SLIDES } from '../data/site'
 
 const URL_BASE = import.meta.env.VITE_PANEL_URL || ''
 
@@ -14,6 +14,7 @@ const URL_BASE = import.meta.env.VITE_PANEL_URL || ''
 const BUILTIN_IMAGES = new Map(BUILTIN_CATALOG.filter((p) => p.img).map((p) => [p.slug, p.img]))
 const BUILTIN_COVERS = new Map(BUILTIN_NEWS.filter((n) => n.cover).map((n) => [n.slug, n.cover]))
 const BUILTIN_PROMO_COVERS = new Map(BUILTIN_PROMOS.filter((a) => a.cover).map((a) => [a.slug, a.cover]))
+const BUILTIN_SLIDE_COVERS = new Map(BUILTIN_SLIDES.filter((s) => s.cover).map((s) => [s.title, s.cover]))
 
 export const panelEnabled = Boolean(URL_BASE)
 
@@ -182,10 +183,21 @@ const toCenter = (c) => ({
   district: '',
 })
 
+const toSlide = (s) => ({
+  eyebrow: s.eyebrow || '',
+  title: s.title,
+  text: s.text || '',
+  cta: s.cta || 'Записаться',
+  note: s.note || '',
+  cover: fileUrl(s.cover) || BUILTIN_SLIDE_COVERS.get(s.title) || null,
+  fit: s.fit || 'cover',
+})
+
 /* ——— загрузка всего содержимого одним заходом ——— */
 export async function loadContent() {
-  const [tovary, uslugi, akcii, novosti, centry, nastroyki, svyaz] = await Promise.all([
+  const [tovary, slaydy, uslugi, akcii, novosti, centry, nastroyki, svyaz] = await Promise.all([
     get('/items/tovary?limit=-1&sort=sort'),
+    get('/items/slaydy?limit=-1&sort=sort').catch(() => []),
     get('/items/uslugi?limit=-1&sort=sort'),
     get('/items/akcii?limit=-1&sort=sort&fields=*,tovary.tovary_id'),
     get('/items/novosti?limit=-1&sort=-date'),
@@ -216,6 +228,7 @@ export async function loadContent() {
   return {
     CATALOG: products,
     HOME_PRODUCTS: products.filter((p) => p.onHome),
+    SLIDES: (slaydy || []).map(toSlide),
     SERVICES: uslugi.map((s) => ({ title: s.title, price: s.price, text: s.text || '', icon: 'wave' })),
     PROMOS: promos.map(toPromo),
     NEWS: novosti.map(toPost),

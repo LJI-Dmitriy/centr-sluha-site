@@ -15,6 +15,7 @@ const BUILTIN = {
   CATALOG: builtin.CATALOG,
   // на главную — отмеченные модели, как и в панели; не отмечено ни одной — первые четыре
   HOME_PRODUCTS: builtin.CATALOG.some((p) => p.onHome) ? builtin.CATALOG.filter((p) => p.onHome) : builtin.CATALOG.slice(0, 4),
+  SLIDES: builtin.SLIDES,
   SERVICES: builtin.SERVICES,
   PROMOS: builtin.PROMOS,
   NEWS: builtin.NEWS,
@@ -39,6 +40,7 @@ export function ContentProvider({ children }) {
         setData({
           CATALOG: fresh.CATALOG.length ? fresh.CATALOG : BUILTIN.CATALOG,
           HOME_PRODUCTS: fresh.HOME_PRODUCTS.length ? fresh.HOME_PRODUCTS : fresh.CATALOG.slice(0, 4),
+          SLIDES: fresh.SLIDES?.length ? fresh.SLIDES : BUILTIN.SLIDES,
           SERVICES: fresh.SERVICES.length ? fresh.SERVICES : BUILTIN.SERVICES,
           PROMOS: fresh.PROMOS.length ? fresh.PROMOS : BUILTIN.PROMOS,
           NEWS: fresh.NEWS.length ? fresh.NEWS : BUILTIN.NEWS,
