@@ -125,7 +125,7 @@ test.describe('Каталог', () => {
   test('меню каталога — как согласовано с центром, в подвале все бренды', async ({ page }) => {
     await page.goto('/')
     await page.locator('.nav__item--drop > .nav__link').hover()
-    await expect(page.locator('.megamenu__col h4')).toHaveText(CATALOG_MENU.map((c) => c.title))
+    await expect(page.locator('.megamenu__col h4')).toHaveText(CATALOG_MENU.filter((c) => HAS_PRICES || !c.needsPrice).map((c) => c.title))
     await expect(page.locator('.megamenu__col').first().locator('a')).toHaveText(BRANDS)
     // каждый пункт меню находит хотя бы один аппарат: пустых разделов в меню нет
     for (const col of CATALOG_MENU.filter((c) => !c.needsPrice)) {
