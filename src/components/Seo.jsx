@@ -35,7 +35,7 @@ export default function Seo({ title, description, path = '' }) {
     setTag('meta[property="og:title"]', { property: 'og:title', content: full })
     setTag('meta[property="og:description"]', { property: 'og:description', content: desc })
     setTag('meta[property="og:url"]', { property: 'og:url', content: url })
-    setTag('meta[property="og:image"]', { property: 'og:image', content: `${base}/og.png` })
+    setTag('meta[property="og:image"]', { property: 'og:image', content: `${base}/og.png?v=2` })
     setTag('meta[property="og:image:width"]', { property: 'og:image:width', content: '1200' })
     setTag('meta[property="og:image:height"]', { property: 'og:image:height', content: '630' })
     setTag('meta[name="twitter:card"]', { name: 'twitter:card', content: 'summary_large_image' })
